@@ -501,6 +501,181 @@ body.boss-mode .arena-box{
   transform:scale(1.04);
 }
 
+.boss-stage-box{
+  width:100%;
+  max-width:620px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+}
+
+.boss-top-bar{
+  width:100%;
+  max-width:580px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.boss-mini-avatar{
+  width:56px;
+  height:56px;
+  object-fit:contain;
+  flex-shrink:0;
+  filter:drop-shadow(0 0 12px rgba(255,51,85,0.75));
+}
+
+.boss-hp-wrap{flex:1}
+
+.boss-hp-bar{
+  width:100%;
+  height:18px;
+  background:#240710;
+  border:2px solid var(--gold);
+  border-radius:999px;
+  overflow:hidden;
+  margin-top:5px;
+}
+
+.boss-hp-fill{
+  height:100%;
+  width:100%;
+  background:linear-gradient(90deg, var(--crimson-bright), var(--gold));
+  transition:width .25s ease;
+}
+
+.boss-player{
+  position:absolute;
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #ffffff, #ffe373 55%, #eab308 100%);
+  border:3px solid #fff8e7;
+  transform:translate(-50%, -50%);
+  pointer-events:none;
+  box-shadow:0 0 18px rgba(255, 224, 71, 0.95);
+  z-index:6;
+}
+
+.chaox-bouncer{
+  position:absolute;
+  width:54px;
+  height:54px;
+  object-fit:contain;
+  pointer-events:none;
+  filter:drop-shadow(0 0 14px rgba(255,51,85,0.85));
+  z-index:5;
+}
+
+.card-suit-proj{
+  position:absolute;
+  font-family:'Cinzel', serif;
+  font-size:24px;
+  font-weight:900;
+  color:var(--gold-light);
+  text-shadow:0 0 12px rgba(255,51,85,0.9);
+  pointer-events:none;
+  z-index:4;
+}
+
+.boss-bomb{
+  position:absolute;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:20px;
+  pointer-events:none;
+  z-index:4;
+  transition:transform .12s ease;
+}
+
+.boss-bomb.armed{
+  background:radial-gradient(circle, rgba(245,200,76,0.25), rgba(200,29,56,0.12));
+  border:2px dashed var(--gold);
+  opacity:0.85;
+}
+
+.boss-bomb.detonating{
+  background:radial-gradient(circle, #fff3b0, var(--crimson-bright), #5c0412);
+  border:2px solid #fff8e7;
+  box-shadow:0 0 22px rgba(255,51,85,0.95);
+  transform:scale(1.22);
+}
+
+.ha-laugh-proj{
+  position:absolute;
+  font-family:'Cinzel', serif;
+  font-size:16px;
+  font-weight:900;
+  letter-spacing:1px;
+  color:#fff8e7;
+  background:linear-gradient(90deg, rgba(200,29,56,0.9), rgba(120,10,28,0.92));
+  border:1.5px solid var(--gold);
+  border-radius:999px;
+  padding:4px 10px;
+  white-space:nowrap;
+  box-shadow:0 0 14px rgba(255,51,85,0.75);
+  pointer-events:none;
+  z-index:4;
+}
+
+.attack-menu{
+  width:100%;
+  max-width:580px;
+  min-height:280px;
+  border-radius:18px;
+  background:radial-gradient(circle at 50% 25%, rgba(200,29,56,0.22), rgba(10, 24, 18, 0.96) 75%);
+  border:2px solid var(--gold);
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  text-align:center;
+}
+
+.attack-grid{
+  width:100%;
+  max-width:480px;
+  display:grid;
+  grid-template-columns:repeat(2, minmax(150px, 1fr));
+  gap:12px;
+}
+
+.attack-btn{
+  padding:14px 12px;
+  border-radius:14px;
+  border:1.5px solid var(--gold);
+  background:linear-gradient(180deg, #2b0c15 0%, #11060a 100%);
+  color:#fff8e7;
+  font-family:'Cinzel', serif;
+  font-weight:800;
+  font-size:13px;
+  cursor:pointer;
+  box-shadow:0 4px 0 #070204;
+  transition:transform .12s, box-shadow .12s, border-color .12s;
+}
+
+.attack-btn:hover{
+  transform:translateY(-2px);
+  border-color:var(--gold-light);
+  box-shadow:0 6px 0 #070204, 0 0 18px rgba(245,200,76,0.4);
+}
+
+.attack-btn small{
+  display:block;
+  margin-top:4px;
+  font-family:'Plus Jakarta Sans', sans-serif;
+  font-size:12px;
+  font-weight:700;
+  color:var(--gold-light);
+}
+ 
 @media(max-width:640px){
   .ladder{grid-template-columns:repeat(2, 1fr)}
   .mem-grid{grid-template-columns:repeat(4, 66px)}
@@ -1322,222 +1497,432 @@ function triggerBossLevel10(canvas) {
 }
 
 function startChaoxBossFight(canvas) {
-  document.getElementById("stageTitle").textContent = "LIVELLO 10 · BOSS CHAOX";
-  document.getElementById("stageDesc").textContent = "Azzera i 450 HP di Chaox in 24s! Ogni errore infligge danno a TE.";
+  document.getElementById("stageTitle").textContent = "LIVELLO 10 · CORTE DI CHAOX";
+  document.getElementById("stageDesc").textContent = "Guida la sfera gialla tra le 4 fasi e colpisci Chaox tra una fase e l'altra!";
+
   let bossHp = 450;
   const maxHp = 450;
+  let phaseIndex = 0; // 0: Rimbalzo, 1: Semi, 2: Bombe, 3: HA HA
+  let finished = false;
+  let phaseTimer = null;
+  let stepLoop = null;
+  let extraTimers = [];
+
   document.getElementById("stageCounter").textContent = `HP Chaox: ${bossHp} / ${maxHp}`;
 
   canvas.innerHTML = `
-    <div class="boss-hud">
-      <img src="Favicon2.png" alt="Chaox" class="chaox-avatar" onerror="this.src=CHAOX_SVG">
-      <div class="boss-hp-bar"><div class="boss-hp-fill" id="bossHpFill"></div></div>
-      <div class="chaox-quote" id="chaoxQuote">«Quattro illusioni, zero pietà! Colpisci quello vero!»</div>
+    <div class="boss-stage-box">
+      <div class="boss-top-bar">
+        <img src="Favicon2.png" alt="Chaox" class="boss-mini-avatar" onerror="this.src=CHAOX_SVG">
+        <div class="boss-hp-wrap">
+          <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--gold-light)">
+            <span id="bossPhaseLabel">Fase 1 / 4</span>
+            <span id="bossHpText">${bossHp} / ${maxHp} HP</span>
+          </div>
+          <div class="boss-hp-bar">
+            <div class="boss-hp-fill" id="bossHpFill"></div>
+          </div>
+        </div>
+      </div>
+      <div id="bossSubHost" style="width:100%;display:flex;flex-direction:column;align-items:center"></div>
     </div>
-    <div id="bossArena" style="width:100%;display:flex;flex-direction:column;align-items:center"></div>
   `;
 
-  const arena = document.getElementById("bossArena");
-  const quoteEl = document.getElementById("chaoxQuote");
+  const host = document.getElementById("bossSubHost");
+  const phaseLabel = document.getElementById("bossPhaseLabel");
+  const hpText = document.getElementById("bossHpText");
   const hpFill = document.getElementById("bossHpFill");
-  let phaseInterval = null;
 
-  function clearPhaseInterval() {
-    if (phaseInterval) { clearInterval(phaseInterval); phaseInterval = null; }
+  function clearBossLoops() {
+    if (phaseTimer) { clearInterval(phaseTimer); phaseTimer = null; }
+    if (stepLoop) { clearInterval(stepLoop); stepLoop = null; }
+    extraTimers.forEach(id => clearTimeout(id));
+    extraTimers = [];
   }
 
-  function damageChaox(dmg, nextQuote) {
-    bossHp = Math.max(0, bossHp - dmg);
-    hpFill.style.width = (bossHp / maxHp * 100) + "%";
-    document.getElementById("stageCounter").textContent = `HP Chaox: ${bossHp} / ${maxHp}`;
-    playTone(587.3, 0.16, "square", 0.12);
-
-    if (bossHp <= 0) {
-      clearPhaseInterval();
-      stageWin();
-      return true;
-    }
-    quoteEl.textContent = nextQuote;
-    return false;
+  function scheduleBossTimeout(fn, ms) {
+    const id = setTimeout(fn, ms);
+    extraTimers.push(id);
+    return id;
   }
 
-  function punishPlayer(msg) {
-    clearPhaseInterval();
-    stageFail(msg);
-  }
-
-  function nextChaoxPhase() {
-    clearPhaseInterval();
-    if (stageBusy || bossHp <= 0) return;
-    arena.innerHTML = "";
-
-    const phase = Math.floor(Math.random() * 4);
-
-    if (phase === 0) {
-      // Fase 1: 5 cloni senza colore diverso che scambiano posto!
-      quoteEl.textContent = "«Si mescolano! Segui il vero Chaox o esploderai!»";
-      let realIdx = Math.floor(Math.random() * 5);
-      const row = document.createElement("div");
-      row.className = "chaos-clones";
-
-      const btns = [];
-      for (let i = 0; i < 5; i++) {
-        const b = document.createElement("button");
-        b.className = "clone-btn";
-        b.innerHTML = `<img src="Favicon2.png" alt="Chaox" onerror="this.src=CHAOX_SVG">`;
-        b.onclick = () => {
-          if (i === realIdx) {
-            if (!damageChaox(75, "«Che occhio! Ma non è finita!»")) nextChaoxPhase();
-          } else {
-            punishPlayer("Era un clone esplosivo di Chaox!");
-          }
-        };
-        row.appendChild(b);
-        btns.push(b);
+  function startBossBar(seconds, onExpire) {
+    if (phaseTimer) { clearInterval(phaseTimer); phaseTimer = null; }
+    const fill = document.getElementById("timerFill");
+    fill.style.width = "100%";
+    const totalMs = seconds * 1000;
+    const start = Date.now();
+    phaseTimer = setInterval(() => {
+      if (finished) { clearInterval(phaseTimer); return; }
+      const pct = Math.max(0, 100 - ((Date.now() - start) / totalMs) * 100);
+      fill.style.width = pct + "%";
+      if (Date.now() - start >= totalMs) {
+        clearInterval(phaseTimer);
+        phaseTimer = null;
+        onExpire();
       }
-      arena.appendChild(row);
-
-      let swaps = 0;
-      phaseInterval = setInterval(() => {
-        swaps++;
-        const a = Math.floor(Math.random() * 5);
-        const b = Math.floor(Math.random() * 5);
-        if (a !== b) {
-          row.insertBefore(btns[a], btns[b]);
-          if (realIdx === a) realIdx = b;
-          else if (realIdx === b) realIdx = a;
-        }
-        if (swaps >= 6) clearPhaseInterval();
-      }, 360);
-
-    } else if (phase === 1) {
-      // Fase 2: Disinnesca 6 bombe entro 5.5 secondi!
-      quoteEl.textContent = "«6 bombe in 5.5 secondi! Muoviti!»";
-      let defused = 0;
-      let bombLeft = 5.5;
-
-      const info = document.createElement("div");
-      info.style.cssText = "font-family:'Cinzel',serif;color:var(--gold-light);margin-bottom:6px";
-      info.textContent = `Tempo bombe: ${bombLeft.toFixed(1)}s`;
-      arena.appendChild(info);
-
-      const grid = document.createElement("div");
-      grid.className = "bomb-grid";
-
-      for (let i = 0; i < 6; i++) {
-        const btn = document.createElement("button");
-        btn.className = "btn";
-        btn.textContent = "💣 INNESCO";
-        btn.onclick = () => {
-          if (btn.disabled) return;
-          btn.disabled = true;
-          btn.textContent = "✦ OK";
-          defused++;
-          playTone(480 + defused * 50, 0.09, "triangle", 0.1);
-          if (defused >= 6) {
-            if (!damageChaox(75, "«Tutte disinnescate?! Impossibile!»")) nextChaoxPhase();
-          }
-        };
-        grid.appendChild(btn);
-      }
-      arena.appendChild(grid);
-
-      phaseInterval = setInterval(() => {
-        bombLeft -= 0.1;
-        info.textContent = `Tempo bombe: ${Math.max(0, bombLeft).toFixed(1)}s`;
-        if (bombLeft <= 0 && defused < 6) {
-          punishPlayer("Le bombe di Chaox ti sono esplose in faccia!");
-        }
-      }, 100);
-
-    } 
-
-      else if (phase === 2) {
-      // Fase 3: 4 carte che si mescolano dal vivo — solo una è d'Oro!
-      quoteEl.textContent = "«Le carte ballano! Segui quella d'Oro!»";
-      const types = ["GOLD", "POISON", "SKULL", "POISON"].sort(() => Math.random() - 0.5);
-      const row = document.createElement("div");
-      row.style.cssText = "display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:12px";
-
-      const cards = [];
-      types.forEach(t => {
-        const c = document.createElement("button");
-        c.type = "button";
-        c.className = "mem-card";
-        c.textContent = "🂠";
-        c.onclick = () => {
-          clearPhaseInterval();
-          c.classList.add("open");
-          if (t === "GOLD") {
-            c.textContent = "♛";
-            if (!damageChaox(75, "«Hai beccato la carta d'Oro nonostante il girotondo!»")) nextChaoxPhase();
-          } else {
-            c.textContent = t === "SKULL" ? "☠" : "🧪";
-            punishPlayer("Hai pescato una carta maledetta di Chaox!");
-          }
-        };
-        row.appendChild(c);
-        cards.push(c);
-      });
-      arena.appendChild(row);
-
-      let shuffles = 0;
-      phaseInterval = setInterval(() => {
-        shuffles++;
-        const a = Math.floor(Math.random() * cards.length);
-        const b = Math.floor(Math.random() * cards.length);
-        if (a !== b) {
-          row.insertBefore(cards[a], cards[b]);
-          cards[a].style.transform = "scale(0.92) rotate(-4deg)";
-          cards[b].style.transform = "scale(0.92) rotate(4deg)";
-          setTimeout(() => {
-            cards[a].style.transform = "";
-            cards[b].style.transform = "";
-          }, 140);
-        }
-        if (shuffles >= 8) clearPhaseInterval();
-      }, 320);      
-    }
-   
- else {
-      // Fase 4: Ordine di Chaox con etichette mescolate
-      const targets = [
-        { key: "ORO", label: "♛ ORO" },
-        { key: "CREMISI", label: "♦ CREMISI" },
-        { key: "SMERALDO", label: "♣ SMERALDO" },
-        { key: "CORONA", label: "👑 CORONA" }
-      ];
-      const chosen = targets[Math.floor(Math.random() * targets.length)];
-      quoteEl.textContent = `«Premi il sigillo [${chosen.key}]! Non farti ingannare!»`;
-
-      const shuffled = [...targets].sort(() => Math.random() - 0.5);
-      const grid = document.createElement("div");
-      grid.className = "cmd-grid";
-
-      shuffled.forEach(item => {
-        const btn = document.createElement("button");
-        btn.className = "btn";
-        btn.textContent = item.label;
-        btn.onclick = () => {
-          if (item.key === chosen.key) {
-            if (!damageChaox(75, "«Hai ubbidito al comando... ma ti costerà!»")) nextChaoxPhase();
-          } else {
-            punishPlayer(`Hai premuto ${item.key} anziché ${chosen.key}!`);
-          }
-        };
-        grid.appendChild(btn);
-      });
-      arena.appendChild(grid);
-    }
+    }, 55);
   }
 
-  nextChaoxPhase();
-  startStageTimer(24, () => {
-    clearPhaseInterval();
-    stageFail("Chaox ha esaurito il tuo tempo!");
-  });
+  function hurtPlayer(reason) {
+    if (finished || stageBusy) return;
+    finished = true;
+    clearBossLoops();
+    stageFail(reason);
+  }
+
+  function winBoss() {
+    if (finished || stageBusy) return;
+    finished = true;
+    clearBossLoops();
+    stageWin();
+  }
+
+  function attachYellowOrb(field) {
+    const w = field.clientWidth || 560;
+    const h = field.clientHeight || 320;
+    let px = w / 2;
+    let py = h * 0.72;
+
+    const orb = document.createElement("div");
+    orb.className = "boss-player";
+    orb.style.left = px + "px";
+    orb.style.top = py + "px";
+    field.appendChild(orb);
+
+    function moveOrb(clientX, clientY) {
+      const rect = field.getBoundingClientRect();
+      px = Math.max(16, Math.min(rect.width - 16, clientX - rect.left));
+      py = Math.max(16, Math.min(rect.height - 16, clientY - rect.top));
+      orb.style.left = px + "px";
+      orb.style.top = py + "px";
+    }
+
+    field.onmousemove = (e) => moveOrb(e.clientX, e.clientY);
+    field.ontouchmove = (e) => {
+      if (e.touches && e.touches[0]) moveOrb(e.touches[0].clientX, e.touches[0].clientY);
+    };
+
+    return {
+      field,
+      getPos: () => ({ x: px, y: py })
+    };
+  }
+
+  function runBossPhase() {
+    if (finished || stageBusy) return;
+    clearBossLoops();
+    host.innerHTML = "";
+
+    const curPhase = phaseIndex % 4;
+    phaseLabel.textContent = `Fase ${curPhase + 1} / 4`;
+
+    const field = document.createElement("div");
+    field.className = "playfield";
+    host.appendChild(field);
+
+    const player = attachYellowOrb(field);
+    const startTs = Date.now();
+    const isSafe = () => (Date.now() - startTs) < 450;
+
+    if (curPhase === 0) {
+      // FASE 1: Chaox rimbalza per il riquadro
+      document.getElementById("stageDesc").textContent = "Fase 1 · Chaox rimbalza ovunque! Schivalo con la sfera gialla!";
+      const w = field.clientWidth || 560;
+      const h = field.clientHeight || 320;
+      const bouncer = {
+        x: w * 0.2,
+        y: h * 0.2,
+        vx: 4.6,
+        vy: 3.9,
+        size: 54
+      };
+
+      const img = document.createElement("img");
+      img.src = "Favicon2.png";
+      img.alt = "Chaox";
+      img.className = "chaox-bouncer";
+      img.onerror = () => { img.src = CHAOX_SVG; };
+      img.style.left = bouncer.x + "px";
+      img.style.top = bouncer.y + "px";
+      field.appendChild(img);
+
+      stepLoop = setInterval(() => {
+        if (finished) return;
+        const cw = field.clientWidth || w;
+        const ch = field.clientHeight || h;
+        bouncer.x += bouncer.vx;
+        bouncer.y += bouncer.vy;
+
+        if (bouncer.x <= 4) { bouncer.x = 4; bouncer.vx = Math.abs(bouncer.vx); playTone(260, 0.06, "sine", 0.05); }
+        if (bouncer.x >= cw - bouncer.size - 4) { bouncer.x = cw - bouncer.size - 4; bouncer.vx = -Math.abs(bouncer.vx); playTone(260, 0.06, "sine", 0.05); }
+        if (bouncer.y <= 4) { bouncer.y = 4; bouncer.vy = Math.abs(bouncer.vy); playTone(290, 0.06, "sine", 0.05); }
+        if (bouncer.y >= ch - bouncer.size - 4) { bouncer.y = ch - bouncer.size - 4; bouncer.vy = -Math.abs(bouncer.vy); playTone(290, 0.06, "sine", 0.05); }
+
+        img.style.left = bouncer.x + "px";
+        img.style.top = bouncer.y + "px";
+
+        const p = player.getPos();
+        const cx = bouncer.x + bouncer.size / 2;
+        const cy = bouncer.y + bouncer.size / 2;
+        if (!isSafe() && Math.hypot(cx - p.x, cy - p.y) < 33) {
+          hurtPlayer("Chaox ti ha travolto mentre rimbalzava!");
+        }
+      }, 24);
+
+    } else if (curPhase === 1) {
+      // FASE 2: Chaox scaglia i semi delle carte per il riquadro
+      document.getElementById("stageDesc").textContent = "Fase 2 · Semi delle carte in volo! Schivali con la sfera gialla!";
+      const suits = ["♠", "♥", "♦", "♣"];
+      const projs = [];
+
+      function spawnSuit() {
+        const cw = field.clientWidth || 560;
+        const ch = field.clientHeight || 320;
+        const fromTop = Math.random() > 0.35;
+        const el = document.createElement("div");
+        el.className = "card-suit-proj";
+        el.textContent = suits[Math.floor(Math.random() * suits.length)];
+
+        const obj = {
+          el,
+          x: fromTop ? 20 + Math.random() * Math.max(20, cw - 40) : (Math.random() > 0.5 ? -18 : cw + 10),
+          y: fromTop ? -18 : 20 + Math.random() * Math.max(20, ch - 40),
+          vx: fromTop ? (Math.random() - 0.5) * 3.4 : (Math.random() > 0.5 ? 4.2 : -4.2),
+          vy: fromTop ? (3.6 + Math.random() * 2.2) : ((Math.random() - 0.5) * 3.0)
+        };
+        el.style.left = obj.x + "px";
+        el.style.top = obj.y + "px";
+        field.appendChild(el);
+        projs.push(obj);
+      }
+
+      for (let i = 0; i < 4; i++) spawnSuit();
+      let tick = 0;
+      stepLoop = setInterval(() => {
+        if (finished) return;
+        tick++;
+        if (tick % 8 === 0) spawnSuit();
+
+        const cw = field.clientWidth || 560;
+        const ch = field.clientHeight || 320;
+        const p = player.getPos();
+
+        for (let i = projs.length - 1; i >= 0; i--) {
+          const pr = projs[i];
+          pr.x += pr.vx;
+          pr.y += pr.vy;
+          pr.el.style.left = pr.x + "px";
+          pr.el.style.top = pr.y + "px";
+
+          if (!isSafe() && Math.hypot((pr.x + 12) - p.x, (pr.y + 12) - p.y) < 23) {
+            hurtPlayer("Colpito da un seme delle carte di Chaox!");
+            return;
+          }
+
+          if (pr.x < -50 || pr.x > cw + 50 || pr.y < -50 || pr.y > ch + 50) {
+            pr.el.remove();
+            projs.splice(i, 1);
+          }
+        }
+      }, 25);
+
+    } else if (curPhase === 2) {
+      // FASE 3: Appaiono bombe nel riquadro a caso
+      document.getElementById("stageDesc").textContent = "Fase 3 · Bombe casuali! Allontanati quando brillano!";
+      const activeBombs = [];
+
+      function spawnRandomBomb() {
+        if (finished) return;
+        const cw = field.clientWidth || 560;
+        const ch = field.clientHeight || 320;
+        const bx = 24 + Math.random() * Math.max(20, cw - 68);
+        const by = 24 + Math.random() * Math.max(20, ch - 68);
+
+        const el = document.createElement("div");
+        el.className = "boss-bomb armed";
+        el.textContent = "💣";
+        el.style.left = bx + "px";
+        el.style.top = by + "px";
+        field.appendChild(el);
+
+        const bombObj = { x: bx + 21, y: by + 21, detonated: false, el };
+        activeBombs.push(bombObj);
+
+        scheduleBossTimeout(() => {
+          if (finished || !el.isConnected) return;
+          el.classList.remove("armed");
+          el.classList.add("detonating");
+          bombObj.detonated = true;
+          playTone(130, 0.14, "sawtooth", 0.08);
+
+          const p = player.getPos();
+          if (!isSafe() && Math.hypot(bombObj.x - p.x, bombObj.y - p.y) < 34) {
+            hurtPlayer("Una bomba casuale di Chaox è esplosa sulla tua sfera!");
+            return;
+          }
+
+          scheduleBossTimeout(() => {
+            el.remove();
+            const idx = activeBombs.indexOf(bombObj);
+            if (idx !== -1) activeBombs.splice(idx, 1);
+          }, 360);
+        }, 720);
+      }
+
+      spawnRandomBomb();
+      spawnRandomBomb();
+      stepLoop = setInterval(() => {
+        if (finished) return;
+        spawnRandomBomb();
+      }, 650);
+
+    } else {
+      // FASE 4: Chaox va a lato del riquadro e tira "HA HA" orizzontalmente
+      document.getElementById("stageDesc").textContent = "Fase 4 · Chaox sul lato spara 'HA HA'! Schiva le risate orizzontali!";
+      const cw = field.clientWidth || 560;
+      const ch = field.clientHeight || 320;
+      const fromLeft = Math.random() > 0.5;
+
+      const sideChaox = document.createElement("img");
+      sideChaox.src = "Favicon2.png";
+      sideChaox.alt = "Chaox";
+      sideChaox.className = "chaox-bouncer";
+      sideChaox.onerror = () => { sideChaox.src = CHAOX_SVG; };
+      const chaoxX = fromLeft ? 8 : Math.max(8, cw - 62);
+      let chaoxY = ch * 0.45;
+      sideChaox.style.left = chaoxX + "px";
+      sideChaox.style.top = chaoxY + "px";
+      field.appendChild(sideChaox);
+
+      const laughs = [];
+      function shootHaHa() {
+        if (finished) return;
+        const curH = field.clientHeight || ch;
+        chaoxY = 24 + Math.random() * Math.max(20, curH - 80);
+        sideChaox.style.top = chaoxY + "px";
+
+        const el = document.createElement("div");
+        el.className = "ha-laugh-proj";
+        el.textContent = "HA HA";
+        const dir = fromLeft ? 1 : -1;
+        const startX = fromLeft ? 66 : (cw - 125);
+        el.style.left = startX + "px";
+        el.style.top = (chaoxY + 12) + "px";
+        field.appendChild(el);
+
+        laughs.push({
+          el,
+          x: startX,
+          y: chaoxY + 12,
+          vx: dir * (5.2 + Math.random() * 1.8)
+        });
+        playTone(fromLeft ? 340 : 390, 0.08, "square", 0.05);
+      }
+
+      shootHaHa();
+      let tick = 0;
+      stepLoop = setInterval(() => {
+        if (finished) return;
+        tick++;
+        if (tick % 16 === 0) shootHaHa();
+
+        const curW = field.clientWidth || cw;
+        const p = player.getPos();
+
+        for (let i = laughs.length - 1; i >= 0; i--) {
+          const lh = laughs[i];
+          lh.x += lh.vx;
+          lh.el.style.left = lh.x + "px";
+
+          if (!isSafe()) {
+            const hitX = Math.abs((lh.x + 32) - p.x) < 36;
+            const hitY = Math.abs((lh.y + 12) - p.y) < 22;
+            if (hitX && hitY) {
+              hurtPlayer("Le risate 'HA HA' di Chaox ti hanno colpito!");
+              return;
+            }
+          }
+
+          if (lh.x < -100 || lh.x > curW + 100) {
+            lh.el.remove();
+            laughs.splice(i, 1);
+          }
+        }
+      }, 25);
+    }
+
+    // Alla fine dei 5 secondi della fase, apri i 4 attacchi del giocatore!
+    startBossBar(5, () => {
+      if (finished) return;
+      clearBossLoops();
+      openAttackSelection();
+    });
+  }
+
+  function openAttackSelection() {
+    if (finished || stageBusy) return;
+    host.innerHTML = "";
+    phaseLabel.textContent = "Contrattacco";
+    document.getElementById("stageDesc").textContent = "Fase superata! Scegli uno dei 4 attacchi entro 7 secondi per colpire Chaox!";
+
+    const attacks = [
+      { name: "⚔ Colpo di Scettro", dmg: 90, note: "Fendente rapido · 90 HP" },
+      { name: "👑 Pioggia Regale", dmg: 120, note: "Raffica d'oro · 120 HP" },
+      { name: "🎭 Beffa di Corte", dmg: 115, note: "Assalto a sorpresa · 115 HP" },
+      { name: "✦ Giudizio Supremo", dmg: 125, note: "Colpo pesante · 125 HP" }
+    ];
+
+    const menu = document.createElement("div");
+    menu.className = "attack-menu";
+    menu.innerHTML = `
+      <div style="font-family:'Cinzel',serif;font-size:18px;font-weight:900;color:var(--gold-light)">
+        Scegli il tuo Attacco contro Chaox
+      </div>
+      <div class="attack-grid" id="bossAttackGrid"></div>
+    `;
+    host.appendChild(menu);
+
+    const grid = menu.querySelector("#bossAttackGrid");
+    attacks.forEach((atk, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "attack-btn";
+      btn.innerHTML = `${atk.name}<small>${atk.note}</small>`;
+      btn.onclick = () => {
+        if (finished || stageBusy) return;
+        if (phaseTimer) { clearInterval(phaseTimer); phaseTimer = null; }
+
+        bossHp = Math.max(0, bossHp - atk.dmg);
+        hpFill.style.width = ((bossHp / maxHp) * 100) + "%";
+        hpText.textContent = `${bossHp} / ${maxHp} HP`;
+        document.getElementById("stageCounter").textContent = `HP Chaox: ${bossHp} / ${maxHp}`;
+        playTone(520 + idx * 70, 0.16, "triangle", 0.12);
+
+        if (bossHp <= 0) {
+          winBoss();
+          return;
+        }
+
+        phaseIndex++;
+        menu.innerHTML = `
+          <div style="font-family:'Cinzel',serif;font-size:20px;color:var(--gold-light)">
+            ${atk.name} infligge ${atk.dmg} danni!
+          </div>
+          <div style="color:var(--muted);font-size:14px">Preparati alla prossima fase di Chaox...</div>
+        `;
+        scheduleBossTimeout(() => runBossPhase(), 900);
+      };
+      grid.appendChild(btn);
+    });
+
+    startBossBar(7, () => {
+      if (!finished) hurtPlayer("Hai esitato troppo prima di attaccare Chaox!");
+    });
+  }
+
+  runBossPhase();
 }
-
 updateHUD();
 </script>
 </body>

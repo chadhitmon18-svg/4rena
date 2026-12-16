@@ -453,6 +453,50 @@ body.boss-mode .arena-box{
   color:var(--gold-light);text-shadow:0 0 24px rgba(255,51,85,0.85);margin:12px 0;
 }
 
+.l6-arena{
+  width:100%;
+  max-width:540px;
+  min-height:260px;
+  border-radius:18px;
+  background:radial-gradient(circle at 50% 30%, #164f35 0%, #072216 75%, #04120b 100%);
+  border:2px solid var(--gold2);
+  padding:18px;
+  display:grid;
+  grid-template-columns:repeat(3, minmax(90px, 1fr));
+  gap:12px;
+  align-items:center;
+  justify-items:center;
+}
+
+.l6-token{
+  width:100%;
+  min-height:76px;
+  border-radius:14px;
+  border:2px solid rgba(245,200,76,0.45);
+  font-family:'Cinzel', serif;
+  font-size:18px;
+  font-weight:900;
+  cursor:pointer;
+  transition:transform .1s, box-shadow .12s, border-color .12s;
+}
+
+.l6-token.gold-target{
+  background:linear-gradient(180deg, #ffe388 0%, #c88d18 100%);
+  color:#1c1102;
+  border-color:#fff8e7;
+  box-shadow:0 0 18px rgba(245,200,76,0.55);
+}
+
+.l6-token.trap-target{
+  background:linear-gradient(180deg, #6e0d20 0%, #29040b 100%);
+  color:#ffd6de;
+  border-color:var(--crimson-bright);
+}
+
+.l6-token:hover{
+  transform:scale(1.04);
+}
+
 @media(max-width:640px){
   .ladder{grid-template-columns:repeat(2, 1fr)}
   .mem-grid{grid-template-columns:repeat(4, 66px)}
@@ -1003,11 +1047,11 @@ function level4Math(canvas) {
   startStageTimer(15, () => stageFail("Tempo scaduto!"));
 }
 
-/* LIVELLO 5: Schiva le Lame (FIX COMPLETO) */
+/* LIVELLO 5: Schiva le Lame (PIÙ LAME E PIÙ RITMO) */
 function level5Dodge(canvas) {
-  document.getElementById("stageTitle").textContent = "Livello 5 · Pioggia di Lame";
-  document.getElementById("stageDesc").textContent = "Muovi cursore o dito nell'arena e schiva le lame per 11 secondi!";
-  document.getElementById("stageCounter").textContent = "Schiva le lame!";
+  document.getElementById("stageTitle").textContent = "Livello 5 · Tempesta di Lame";
+  document.getElementById("stageDesc").textContent = "Muovi cursore o dito nell'arena e schiva l'ondata di lame per 11 secondi!";
+  document.getElementById("stageCounter").textContent = "Tempesta attiva!";
 
   const field = document.createElement("div");
   field.className = "playfield";
@@ -1016,7 +1060,7 @@ function level5Dodge(canvas) {
   const w = field.clientWidth || 560;
   const h = field.clientHeight || 330;
   let px = w / 2;
-  let py = h * 0.72;
+  let py = h * 0.75;
 
   const player = document.createElement("div");
   player.className = "dodge-player";
@@ -1049,9 +1093,10 @@ function level5Dodge(canvas) {
     el.textContent = "✦";
     const obj = {
       el,
-      x: 18 + Math.random() * Math.max(20, curW - 36),
-      y: -14,
-      vy: 3.6 + Math.random() * 2.4
+      x: 16 + Math.random() * Math.max(24, curW - 32),
+      y: -16,
+      vx: (Math.random() - 0.5) * 2.2,
+      vy: 4.1 + Math.random() * 2.7
     };
     el.style.left = obj.x + "px";
     el.style.top = obj.y + "px";
@@ -1059,21 +1104,27 @@ function level5Dodge(canvas) {
     hazards.push(obj);
   }
 
-  // Genera subito due lame così sono visibili fin dal primo istante
-  spawnBlade();
-  spawnBlade();
+  // Subito 5 lame in campo per aumentare subito la pressione
+  for (let k = 0; k < 5; k++) spawnBlade();
 
   let tick = 0;
   stageLoop = setInterval(() => {
     tick++;
-    if (tick % 9 === 0) spawnBlade();
+    if (tick % 5 === 0) spawnBlade();
 
+    const curW = field.clientWidth || w;
     const curH = field.clientHeight || h;
-    const gracePassed = (Date.now() - startTime) > 550;
+    const gracePassed = (Date.now() - startTime) > 450;
 
     for (let i = hazards.length - 1; i >= 0; i--) {
       const bz = hazards[i];
+      bz.x += bz.vx;
       bz.y += bz.vy;
+
+      if (bz.x < 10) { bz.x = 10; bz.vx = Math.abs(bz.vx); }
+      if (bz.x > curW - 36) { bz.x = curW - 36; bz.vx = -Math.abs(bz.vx); }
+
+      bz.el.style.left = bz.x + "px";
       bz.el.style.top = bz.y + "px";
 
       const dist = Math.hypot((bz.x + 13) - px, (bz.y + 13) - py);
@@ -1082,49 +1133,61 @@ function level5Dodge(canvas) {
         return;
       }
 
-      if (bz.y > curH + 20) {
+      if (bz.y > curH + 22) {
         bz.el.remove();
         hazards.splice(i, 1);
       }
     }
-  }, 28);
+  }, 26);
 
   startStageTimer(11, () => stageWin());
 }
 
-/* LIVELLO 6: Codice Segreto */
+/* LIVELLO 6: Nuovo Minigioco — Sigilli d'Oro contro Trappole */
 function level6Code(canvas) {
-  document.getElementById("stageTitle").textContent = "Livello 6 · Il Lucchetto Reale";
-  document.getElementById("stageDesc").textContent = "Scopri il codice a 3 cifre (1-6) in massimo 6 tentativi.";
-  const secret = [1, 2, 3].map(() => 1 + Math.floor(Math.random() * 6));
-  let tries = 0;
-  document.getElementById("stageCounter").textContent = "Tentativi: 0 / 6";
+  document.getElementById("stageTitle").textContent = "Livello 6 · Sigilli della Corte";
+  document.getElementById("stageDesc").textContent = "Colpisci 7 Sigilli d'Oro (♛) evitando le Trappole Cremisi (☠)!";
+  let score = 0;
+  const goal = 7;
+  document.getElementById("stageCounter").textContent = `Sigilli: 0 / ${goal}`;
 
-  canvas.innerHTML = `
-    <div class="code-inputs">
-      <input id="c0" maxlength="1" inputmode="numeric">
-      <input id="c1" maxlength="1" inputmode="numeric">
-      <input id="c2" maxlength="1" inputmode="numeric">
-    </div>
-    <button class="btn primary" id="tryCodeBtn">Verifica Codice</button>
-    <div class="code-log" id="codeLog" style="margin-top:12px"></div>
-  `;
+  const arena = document.createElement("div");
+  arena.className = "l6-arena";
+  canvas.appendChild(arena);
 
-  document.getElementById("tryCodeBtn").onclick = () => {
-    const guess = [0, 1, 2].map(i => parseInt(document.getElementById("c" + i).value, 10));
-    if (guess.some(n => isNaN(n) || n < 1 || n > 6)) return;
-    tries++;
-    document.getElementById("stageCounter").textContent = `Tentativi: ${tries} / 6`;
+  function renderBoard() {
+    arena.innerHTML = "";
+    const pool = ["GOLD", "GOLD", "GOLD", "TRAP", "TRAP", "TRAP"].sort(() => Math.random() - 0.5);
 
-    let exact = 0;
-    for (let i = 0; i < 3; i++) if (guess[i] === secret[i]) exact++;
-    if (exact === 3) { stageWin(); return; }
+    pool.forEach((kind) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      if (kind === "GOLD") {
+        btn.className = "l6-token gold-target";
+        btn.textContent = "♛ ORO";
+        btn.onclick = () => {
+          score++;
+          playTone(460 + score * 40, 0.1, "triangle", 0.1);
+          document.getElementById("stageCounter").textContent = `Sigilli: ${score} / ${goal}`;
+          if (score >= goal) {
+            stageWin();
+          } else {
+            renderBoard();
+          }
+        };
+      } else {
+        btn.className = "l6-token trap-target";
+        btn.textContent = "☠ TRAPPOLA";
+        btn.onclick = () => {
+          stageFail("Hai attivato una Trappola Cremisi!");
+        };
+      }
+      arena.appendChild(btn);
+    });
+  }
 
-    const log = document.getElementById("codeLog");
-    log.innerHTML = `<div>[${guess.join("-")}] → <b>${exact}</b> cifre al posto giusto</div>` + log.innerHTML;
-    if (tries >= 6) stageFail(`Il codice era ${secret.join("-")}`);
-  };
-  startStageTimer(35, () => stageFail("Tempo scaduto sul lucchetto!"));
+  renderBoard();
+  startStageTimer(11, () => stageFail("Tempo scaduto sui Sigilli della Corte!"));
 }
 
 /* LIVELLO 7: Tris */

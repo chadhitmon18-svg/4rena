@@ -3,75 +3,89 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>4rena - Il Gauntlet di Chaox</title>
+<title>4rena - Corte Reale &amp; Il Gauntlet di Chaox</title>
 <link rel="icon" type="image/png" href="Favicon2.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#07080d;
-  --panel:#10131f;
+  --bg:#06110c;
+  --court-velvet:#2b0812;
+  --court-emerald:#0b3824;
+  --panel:#0b1c14;
   --gold:#f5c84c;
   --gold2:#b8860b;
-  --orange:#f97316;
-  --crimson:#e11d48;
-  --green:#22c55e;
-  --text:#f8fafc;
-  --muted:#94a3b8;
+  --gold-light:#ffe89e;
+  --crimson:#c81d38;
+  --crimson-bright:#ff3355;
+  --emerald:#22c55e;
+  --text:#fdfbf5;
+  --muted:#b7c7be;
 }
 
 *{box-sizing:border-box}
+
 body{
   margin:0;
   min-height:100vh;
-  background:
-    radial-gradient(circle at 20% 10%, rgba(249,115,22,0.14), transparent 42%),
-    radial-gradient(circle at 80% 15%, rgba(225,29,72,0.18), transparent 45%),
-    var(--bg);
   color:var(--text);
-  font-family:'Plus Jakarta Sans', sans-serif;
-  transition:background 0.6s ease;
+  font-family:'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(245, 200, 76, 0.16), transparent 42%),
+    radial-gradient(circle at 82% 14%, rgba(200, 29, 56, 0.22), transparent 44%),
+    radial-gradient(circle at 50% 80%, rgba(11, 56, 36, 0.45), transparent 58%),
+    repeating-linear-gradient(45deg, rgba(245, 200, 76, 0.025) 0px, rgba(245, 200, 76, 0.025) 1px, transparent 1px, transparent 20px),
+    repeating-linear-gradient(-45deg, rgba(245, 200, 76, 0.025) 0px, rgba(245, 200, 76, 0.025) 1px, transparent 1px, transparent 20px);
+  transition:background 0.55s ease;
 }
 
 body.boss-mode{
-  background:
-    radial-gradient(circle at 50% 20%, rgba(225,29,72,0.34), transparent 55%),
-    radial-gradient(circle at 15% 85%, rgba(249,115,22,0.28), transparent 50%),
-    #090306;
+  background-color:#090306;
+  background-image:
+    radial-gradient(circle at 50% 18%, rgba(255, 51, 85, 0.34), transparent 52%),
+    radial-gradient(circle at 15% 85%, rgba(245, 200, 76, 0.2), transparent 48%),
+    repeating-linear-gradient(45deg, rgba(255, 51, 85, 0.035) 0px, rgba(255, 51, 85, 0.035) 1px, transparent 1px, transparent 18px);
 }
 
-/* TOPBAR */
+/* TOPBAR REGALE */
 .topbar{
-  height:72px;
+  height:74px;
   display:flex;
   align-items:center;
   justify-content:space-between;
   padding:0 24px;
-  background:rgba(10,12,20,0.92);
-  border-bottom:2px solid var(--gold2);
+  background:linear-gradient(180deg, rgba(34, 8, 16, 0.96) 0%, rgba(8, 22, 16, 0.96) 100%);
+  border-bottom:2px solid var(--gold);
+  box-shadow:0 6px 28px rgba(0,0,0,0.85), 0 0 18px rgba(245,200,76,0.18);
   position:sticky;
   top:0;
   z-index:40;
 }
+
 .logo{
   font-family:'Cinzel', serif;
   font-size:32px;
   font-weight:900;
   letter-spacing:2px;
+  color:#fff8e7;
+  text-shadow:0 2px 12px rgba(245,200,76,0.35);
 }
-.logo span{color:var(--orange)}
-.logo b{color:var(--crimson)}
+.logo span{color:var(--gold)}
+.logo b{color:var(--crimson-bright)}
 
-.top-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
 .pill{
   font-family:'Cinzel', serif;
   font-size:12px;
   font-weight:800;
   padding:7px 14px;
   border-radius:999px;
-  background:rgba(255,255,255,0.05);
-  border:1px solid rgba(245,200,76,0.35);
+  color:var(--gold-light);
+  background:rgba(11, 28, 20, 0.85);
+  border:1px solid rgba(245, 200, 76, 0.45);
 }
 
 .btn{
@@ -83,44 +97,77 @@ body.boss-mode{
   padding:10px 18px;
   border-radius:999px;
   border:1.5px solid var(--gold2);
-  background:linear-gradient(180deg, #1e2438, #111522);
-  color:#fff;
+  background:linear-gradient(180deg, #19422f 0%, #091d14 100%);
+  color:#fff8e7;
   cursor:pointer;
+  box-shadow:0 4px 0 #04110b, inset 0 1px 0 rgba(255,232,158,0.3);
   transition:transform .15s, box-shadow .15s, border-color .15s;
 }
-.btn:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 0 16px rgba(245,200,76,0.35)}
+.btn:hover{
+  transform:translateY(-2px);
+  border-color:var(--gold);
+  box-shadow:0 6px 0 #04110b, 0 0 18px rgba(245,200,76,0.35);
+}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #04110b}
+
 .btn.primary{
-  background:linear-gradient(135deg, var(--orange), var(--crimson));
-  border-color:#ffd166;
-  color:#fff;
+  background:linear-gradient(180deg, #ffe388 0%, #d49b24 52%, #9e6b0a 100%);
+  border-color:#fff5cc;
+  color:#1c1102;
+  font-weight:900;
   font-size:14px;
   padding:13px 28px;
+  box-shadow:0 4px 0 #573802, 0 6px 22px rgba(245,200,76,0.38), inset 0 1px 0 rgba(255,255,255,0.75);
+}
+.btn.primary:hover{
+  box-shadow:0 6px 0 #573802, 0 0 28px rgba(245,200,76,0.65);
 }
 
 /* LAYOUT */
-main{max-width:960px;margin:0 auto;padding:28px 18px 60px}
+main{max-width:980px;margin:0 auto;padding:28px 18px 64px}
 .hidden{display:none !important}
 
-/* INTRO */
-.intro-card{
-  background:linear-gradient(165deg, rgba(20,24,38,0.96), rgba(10,12,20,0.98));
-  border:2px solid var(--gold2);
+/* SCHERMATA INIZIALE DI CORTE */
+.royal-card{
+  background:
+    radial-gradient(circle at top, rgba(245, 200, 76, 0.12), transparent 55%),
+    linear-gradient(165deg, rgba(31, 10, 17, 0.94), rgba(8, 25, 17, 0.98));
+  border:2px solid var(--gold);
   border-radius:24px;
   padding:36px 28px;
   text-align:center;
-  box-shadow:0 24px 60px rgba(0,0,0,0.75);
+  box-shadow:0 24px 65px rgba(0,0,0,0.85), inset 0 0 0 1px rgba(245,200,76,0.25);
 }
-.intro-card h1{
+
+.royal-crest{
   font-family:'Cinzel', serif;
-  font-size:clamp(42px, 6vw, 68px);
-  margin:8px 0 12px;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:3px;
+  color:var(--gold-light);
+  display:inline-block;
+  padding:6px 16px;
+  border-radius:999px;
+  border:1px solid rgba(245,200,76,0.5);
+  background:rgba(200, 29, 56, 0.25);
+  margin-bottom:14px;
 }
-.intro-card h1 span{color:var(--orange)}
+
+.royal-card h1{
+  font-family:'Cinzel', serif;
+  font-size:clamp(44px, 6.5vw, 72px);
+  margin:6px 0 12px;
+  color:#fff8e7;
+  text-shadow:0 4px 20px rgba(0,0,0,0.75);
+}
+.royal-card h1 span{color:var(--gold);text-shadow:0 0 22px rgba(245,200,76,0.45)}
+.royal-card h1 em{font-style:normal;color:var(--crimson-bright)}
+
 .chaox-preview{
-  width:110px;
-  height:110px;
+  width:112px;
+  height:112px;
   object-fit:contain;
-  filter:drop-shadow(0 6px 18px rgba(249,115,22,0.5));
+  filter:drop-shadow(0 6px 18px rgba(245,200,76,0.45));
   animation:floatJester 2.6s ease-in-out infinite;
 }
 @keyframes floatJester{
@@ -133,33 +180,39 @@ main{max-width:960px;margin:0 auto;padding:28px 18px 60px}
   grid-template-columns:repeat(5, 1fr);
   gap:10px;
   margin:26px auto;
-  max-width:760px;
+  max-width:780px;
 }
 .step{
   padding:10px 6px;
   border-radius:12px;
-  background:rgba(255,255,255,0.04);
-  border:1px solid rgba(255,255,255,0.12);
+  background:rgba(7, 20, 14, 0.85);
+  border:1px solid rgba(245,200,76,0.25);
   font-size:12px;
   font-weight:700;
+  color:#e5efe9;
 }
 .step.boss{
-  border-color:var(--crimson);
-  background:linear-gradient(135deg, rgba(249,115,22,0.2), rgba(225,29,72,0.28));
-  color:#ffd166;
+  border:1.5px solid var(--gold);
+  background:linear-gradient(135deg, rgba(200,29,56,0.45), rgba(110,12,28,0.85));
+  color:var(--gold-light);
 }
 
-/* ARENA SCREEN */
+/* ARENA */
 .arena-box{
-  background:linear-gradient(165deg, rgba(18,22,35,0.97), rgba(9,11,18,0.99));
-  border:2px solid var(--gold2);
+  background:
+    radial-gradient(circle at top right, rgba(245,200,76,0.08), transparent 45%),
+    linear-gradient(165deg, rgba(14, 36, 26, 0.97), rgba(7, 17, 12, 0.99));
+  border:2px solid var(--gold);
   border-radius:24px;
   padding:24px;
-  box-shadow:0 24px 60px rgba(0,0,0,0.85);
+  box-shadow:0 24px 60px rgba(0,0,0,0.88), inset 0 0 0 1px rgba(245,200,76,0.2);
 }
 body.boss-mode .arena-box{
-  border-color:var(--crimson);
-  box-shadow:0 0 40px rgba(225,29,72,0.45);
+  background:
+    radial-gradient(circle at top, rgba(200,29,56,0.2), transparent 50%),
+    linear-gradient(165deg, rgba(36, 9, 17, 0.98), rgba(11, 5, 8, 0.99));
+  border-color:var(--crimson-bright);
+  box-shadow:0 0 42px rgba(200,29,56,0.45);
 }
 
 .progress-bar{
@@ -171,19 +224,19 @@ body.boss-mode .arena-box{
 .prog-seg{
   height:10px;
   border-radius:999px;
-  background:#1e293b;
+  background:#182b22;
   transition:background .3s;
 }
-.prog-seg.done{background:var(--green)}
+.prog-seg.done{background:var(--emerald)}
 .prog-seg.active{background:var(--gold);box-shadow:0 0 10px var(--gold)}
-.prog-seg.boss.active{background:var(--crimson);box-shadow:0 0 12px var(--crimson)}
+.prog-seg.boss.active{background:var(--crimson-bright);box-shadow:0 0 14px var(--crimson-bright)}
 
 .stage-header{
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:12px;
-  border-bottom:1px solid rgba(255,255,255,0.12);
+  border-bottom:1px solid rgba(245,200,76,0.25);
   padding-bottom:14px;
   margin-bottom:18px;
   flex-wrap:wrap;
@@ -192,14 +245,15 @@ body.boss-mode .arena-box{
   font-family:'Cinzel', serif;
   font-size:24px;
   margin:0;
-  color:var(--gold);
+  color:var(--gold-light);
 }
 .stage-desc{margin:4px 0 0;color:var(--muted);font-size:14px}
 
 .timer-wrap{
   width:100%;
-  height:8px;
-  background:#1e293b;
+  height:9px;
+  background:#13241c;
+  border:1px solid rgba(245,200,76,0.25);
   border-radius:999px;
   overflow:hidden;
   margin-bottom:18px;
@@ -207,12 +261,12 @@ body.boss-mode .arena-box{
 .timer-fill{
   height:100%;
   width:100%;
-  background:linear-gradient(90deg, var(--orange), var(--gold));
-  transition:width 0.1s linear;
+  background:linear-gradient(90deg, var(--crimson-bright), var(--gold), var(--gold-light));
+  transition:width 0.08s linear;
 }
 
 .game-canvas{
-  min-height:340px;
+  min-height:350px;
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -221,27 +275,29 @@ body.boss-mode .arena-box{
   padding:12px;
 }
 
-/* MINIGAME ELEMENTS */
+/* ELEMENTI MINIGIOCHI */
 .playfield{
   width:100%;
-  max-width:560px;
-  height:320px;
+  max-width:580px;
+  height:330px;
   border-radius:18px;
-  background:#090d16;
-  border:2px solid rgba(245,200,76,0.35);
+  background:radial-gradient(circle at 50% 25%, #13472f 0%, #072216 75%, #04130c 100%);
+  border:2px solid var(--gold2);
   position:relative;
   overflow:hidden;
   user-select:none;
+  touch-action:none;
 }
+
 .target-orb{
   position:absolute;
   width:52px;
   height:52px;
   border-radius:50%;
-  background:radial-gradient(circle at 30% 30%, #fff3b0, var(--orange), var(--crimson));
-  border:2px solid #fff;
+  background:radial-gradient(circle at 30% 30%, #fff8d6, var(--gold), var(--crimson));
+  border:2px solid #fff8e7;
   cursor:pointer;
-  box-shadow:0 0 18px var(--orange);
+  box-shadow:0 0 18px rgba(245,200,76,0.65);
   transition:transform .08s;
 }
 .target-orb:active{transform:scale(0.85)}
@@ -249,119 +305,159 @@ body.boss-mode .arena-box{
 .mem-grid{display:grid;grid-template-columns:repeat(4, 76px);gap:10px}
 .mem-card{
   width:76px;height:92px;border-radius:12px;
-  background:linear-gradient(135deg, #27101c, #140912);
+  background:linear-gradient(135deg, #4b0b19, #1d050b);
   border:2px solid var(--gold2);
-  color:var(--gold);
+  color:var(--gold-light);
+  font-family:'Cinzel', serif;
   font-size:28px;font-weight:900;
   display:flex;align-items:center;justify-content:center;
   cursor:pointer;
 }
-.mem-card.open{background:#192841;border-color:var(--orange);color:#fff}
+.mem-card.open{background:linear-gradient(165deg, #165438, #082417);border-color:var(--gold);color:#fff8e7}
 
 .simon-grid{display:grid;grid-template-columns:repeat(2, 120px);gap:14px}
 .simon-pad{
-  height:120px;border-radius:18px;border:3px solid rgba(255,255,255,0.2);
+  height:120px;border-radius:18px;border:3px solid rgba(255,248,231,0.35);
   cursor:pointer;opacity:0.65;transition:opacity .12s, transform .12s;
 }
-.simon-pad.lit{opacity:1;transform:scale(1.05);box-shadow:0 0 26px #fff}
+.simon-pad.lit{opacity:1;transform:scale(1.05);box-shadow:0 0 26px var(--gold-light)}
 
 .math-box{text-align:center}
-.math-q{font-family:'Cinzel', serif;font-size:42px;font-weight:900;margin-bottom:16px;color:var(--gold)}
+.math-q{font-family:'Cinzel', serif;font-size:42px;font-weight:900;margin-bottom:16px;color:var(--gold-light)}
 .math-opts{display:grid;grid-template-columns:repeat(2, 140px);gap:12px;justify-content:center}
 
 .dodge-player{
-  position:absolute;width:28px;height:28px;border-radius:50%;
-  background:var(--gold);border:3px solid #fff;
-  transform:translate(-50%, -50%);pointer-events:none;
-  box-shadow:0 0 14px var(--gold);
+  position:absolute;
+  width:28px;height:28px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #fff8e7, var(--gold));
+  border:3px solid #fff8e7;
+  transform:translate(-50%, -50%);
+  pointer-events:none;
+  box-shadow:0 0 16px var(--gold);
+  z-index:4;
 }
+
 .hazard{
-  position:absolute;width:22px;height:22px;border-radius:50%;
-  background:var(--crimson);box-shadow:0 0 12px var(--crimson);
+  position:absolute;
+  width:26px;height:26px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #ff859b, var(--crimson-bright), #660718);
+  border:2px solid var(--gold-light);
+  box-shadow:0 0 14px rgba(255,51,85,0.85);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;color:#fff;font-weight:900;
+  pointer-events:none;
+  z-index:3;
 }
 
 .code-inputs{display:flex;gap:10px;margin:14px 0}
 .code-inputs input{
   width:56px;height:64px;text-align:center;font-size:28px;font-weight:900;
-  border-radius:12px;border:2px solid var(--gold2);background:#0c101d;color:#fff;
+  border-radius:12px;border:2px solid var(--gold2);background:#071710;color:#fff8e7;
 }
 .code-log{max-height:130px;overflow:auto;font-size:14px;color:var(--muted);text-align:center}
 
 .tris-grid{display:grid;grid-template-columns:repeat(3, 88px);gap:8px}
 .tris-cell{
   width:88px;height:88px;border-radius:12px;
-  background:#121829;border:2px solid var(--gold2);
-  font-size:38px;font-weight:900;color:#fff;cursor:pointer;
+  background:#081c13;border:2px solid var(--gold2);
+  font-family:'Cinzel', serif;
+  font-size:38px;font-weight:900;color:var(--gold-light);cursor:pointer;
 }
 
 .odd-grid{display:grid;grid-template-columns:repeat(5, 56px);gap:8px}
 .odd-btn{
   width:56px;height:56px;border-radius:10px;
-  background:#151b2e;border:1px solid rgba(255,255,255,0.18);
-  font-size:24px;color:#fff;cursor:pointer;
+  background:#091f15;border:1px solid rgba(245,200,76,0.35);
+  font-size:24px;color:#fff8e7;cursor:pointer;
 }
 
 .maze-grid{display:grid;grid-template-columns:repeat(5, 54px);gap:6px}
 .maze-cell{
   width:54px;height:54px;border-radius:10px;
-  background:#151b2e;border:1px solid rgba(255,255,255,0.2);
+  background:#091f15;border:1px solid rgba(245,200,76,0.3);
   cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:800;
 }
-.maze-cell.path-show{background:var(--orange);color:#000}
-.maze-cell.stepped{background:var(--green);color:#000}
+.maze-cell.path-show{background:var(--gold);color:#1c1102}
+.maze-cell.stepped{background:var(--emerald);color:#06120c}
 
 /* BOSS CHAOX ARENA */
 .boss-hud{
-  width:100%;max-width:620px;text-align:center;margin-bottom:14px;
+  width:100%;max-width:640px;text-align:center;margin-bottom:14px;
 }
 .chaox-avatar{
-  width:118px;height:118px;object-fit:contain;
-  filter:drop-shadow(0 0 22px rgba(225,29,72,0.8));
-  animation:chaoxLaugh 0.9s ease-in-out infinite alternate;
+  width:124px;height:124px;object-fit:contain;
+  filter:drop-shadow(0 0 24px rgba(255,51,85,0.85));
+  animation:chaoxLaugh 0.75s ease-in-out infinite alternate;
 }
 @keyframes chaoxLaugh{
-  from{transform:scale(1) rotate(-4deg)}
-  to{transform:scale(1.07) rotate(4deg)}
+  from{transform:scale(1) rotate(-5deg)}
+  to{transform:scale(1.08) rotate(5deg)}
 }
 .boss-hp-bar{
-  width:100%;height:18px;background:#1f0910;
-  border:2px solid var(--crimson);border-radius:999px;overflow:hidden;margin:8px 0;
+  width:100%;height:20px;background:#240710;
+  border:2px solid var(--gold);border-radius:999px;overflow:hidden;margin:8px 0;
 }
 .boss-hp-fill{
   height:100%;width:100%;
-  background:linear-gradient(90deg, var(--crimson), var(--orange));
+  background:linear-gradient(90deg, var(--crimson-bright), var(--gold));
   transition:width .25s ease;
 }
 .chaox-quote{
   font-family:'Cinzel', serif;
-  color:#ffd166;
+  color:var(--gold-light);
   font-size:15px;
   min-height:24px;
   margin:6px 0 12px;
 }
 .chaos-clones{
-  display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:10px;
+  display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:10px;
 }
 .clone-btn{
-  background:rgba(255,255,255,0.04);
-  border:2px solid var(--orange);
+  background:rgba(36, 9, 17, 0.78);
+  border:2px solid var(--gold2);
   border-radius:18px;
-  padding:12px;
+  padding:10px;
   cursor:pointer;
-  transition:transform .15s, border-color .15s;
+  transition:transform .14s, border-color .14s;
 }
-.clone-btn:hover{transform:scale(1.08);border-color:#fff}
-.clone-btn img{width:84px;height:84px;display:block}
+.clone-btn:hover{transform:scale(1.08);border-color:var(--gold)}
+.clone-btn img{width:76px;height:76px;display:block}
 
-/* BANNER OVERLAY */
+.bomb-grid{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(105px, 1fr));
+  gap:12px;
+  width:100%;
+  max-width:420px;
+  margin-top:12px;
+}
+
+.cmd-grid{
+  display:grid;
+  grid-template-columns:repeat(2, minmax(130px, 1fr));
+  gap:12px;
+  width:100%;
+  max-width:340px;
+  margin-top:12px;
+}
+
+/* BANNER INGRESSO / FINE */
 .transition-banner{
-  position:fixed;inset:0;background:rgba(5,3,8,0.92);
+  position:fixed;inset:0;background:rgba(6, 3, 6, 0.94);
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   z-index:100;text-align:center;padding:24px;
 }
 .transition-banner h2{
   font-family:'Cinzel', serif;font-size:clamp(32px, 5vw, 54px);
-  color:var(--crimson);text-shadow:0 0 24px rgba(225,29,72,0.8);margin:12px 0;
+  color:var(--gold-light);text-shadow:0 0 24px rgba(255,51,85,0.85);margin:12px 0;
+}
+
+@media(max-width:640px){
+  .ladder{grid-template-columns:repeat(2, 1fr)}
+  .mem-grid{grid-template-columns:repeat(4, 66px)}
+  .mem-card{width:66px;height:80px}
+  .playfield{height:290px}
 }
 </style>
 </head>
@@ -378,12 +474,14 @@ body.boss-mode .arena-box{
 </header>
 
 <main>
-  <!-- SCHERMATA INIZIALE -->
-  <section id="introScreen" class="intro-card">
+  <!-- SCHERMATA INIZIALE DI CORTE -->
+  <section id="introScreen" class="royal-card">
+    <span class="royal-crest">♠ CORTE REALE · PROVA D'ONORE ♣</span>
+    <br>
     <img src="Favicon2.png" alt="Chaox" class="chaox-preview" onerror="this.src=CHAOX_SVG">
-    <h1><span>4</span>rena</h1>
-    <p style="max-width:620px;margin:0 auto;color:var(--muted);line-height:1.6">
-      Affronta il <b>Gauntlet di 10 minigiochi</b> a difficoltà crescente. Hai solo <b>3 vite</b> per sopravvivere alle prime 9 prove... finché al <b>10° livello</b> non calerà il sipario ed entrerà in scena il giullare <b>CHAOX</b>.
+    <h1><span>4</span>rena<em>.</em></h1>
+    <p style="max-width:640px;margin:0 auto;color:var(--muted);line-height:1.65">
+      Supera la corte dei <b>10 minigiochi</b> a difficoltà crescente con sole <b>3 vite</b>. Al <b>10° livello</b> ti attende il giullare supremo <b>CHAOX</b> nella sua sala del caos: un solo errore lì ti costerà caro!
     </p>
 
     <div class="ladder">
@@ -391,7 +489,7 @@ body.boss-mode .arena-box{
       <div class="step">2. Memory</div>
       <div class="step">3. Sequenza</div>
       <div class="step">4. Calcolo</div>
-      <div class="step">5. Schiva</div>
+      <div class="step">5. Schiva Lame</div>
       <div class="step">6. Codice</div>
       <div class="step">7. Tris</div>
       <div class="step">8. Intruso</div>
@@ -399,7 +497,7 @@ body.boss-mode .arena-box{
       <div class="step boss">10. CHAOX</div>
     </div>
 
-    <button class="btn primary" onclick="startGauntlet()">Inizia il Gauntlet</button>
+    <button class="btn primary" onclick="startGauntlet()">Entra nell'Arena</button>
   </section>
 
   <!-- SCHERMATA ARENA -->
@@ -421,12 +519,15 @@ body.boss-mode .arena-box{
     <div class="game-canvas" id="gameCanvas"></div>
   </section>
 
-  <!-- SCHERMATA FINE PARTITA -->
-  <section id="endScreen" class="intro-card hidden">
+  <!-- ESITO FINALE (MOSTRATO BREVEMENTE PRIMA DEL RITORNO ALLA SCHERMATA INIZIALE) -->
+  <section id="endScreen" class="royal-card hidden">
+    <span class="royal-crest" id="endCrest">VERDETTO DELLA CORTE</span>
+    <br>
     <img src="Favicon2.png" alt="Chaox" class="chaox-preview" id="endImg" onerror="this.src=CHAOX_SVG">
     <h1 id="endTitle">Fine della Corsa</h1>
-    <p id="endMsg" style="max-width:560px;margin:0 auto 24px;color:var(--muted);font-size:17px"></p>
-    <button class="btn primary" onclick="startGauntlet()">Riprova il Gauntlet</button>
+    <p id="endMsg" style="max-width:580px;margin:0 auto 14px;color:var(--muted);font-size:17px"></p>
+    <p id="returnNotice" style="color:var(--gold-light);font-size:13px;margin:0 0 20px">Ritorno alla schermata iniziale in corso...</p>
+    <button class="btn primary" onclick="returnToIntro()">Torna subito all'inizio</button>
   </section>
 </main>
 
@@ -434,16 +535,15 @@ body.boss-mode .arena-box{
 <div id="bossBanner" class="transition-banner hidden">
   <img src="Favicon2.png" alt="Chaox" style="width:140px;height:140px" onerror="this.src=CHAOX_SVG">
   <h2>LIVELLO 10: CHAOX</h2>
-  <p style="max-width:520px;color:#ffd166;font-size:18px">
-    «Hihihi! La musica è finita, burattino! Adesso si balla al MIO ritmo!»
+  <p style="max-width:540px;color:var(--gold-light);font-size:18px">
+    «Hihihi! La musica della corte è finita, burattino! Ora si gioca senza pietà!»
   </p>
 </div>
-  
+
 <audio id="gauntletAudio" src="Arena.mp3" loop preload="auto"></audio>
 <audio id="bossAudio" src="Battle.mp3" loop preload="auto"></audio>
 
 <script>
-/* Fallback SVG identico a Favicon2.png in caso di caricamento locale isolato */
 const CHAOX_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
   <path d="M100 35 L45 15 L12 85 Q28 72 45 88 Q68 65 100 88 Z" fill="#f97316"/>
@@ -456,7 +556,7 @@ const CHAOX_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
   <path d="M68 124 Q100 148 132 124" stroke="#18181b" stroke-width="7" stroke-linecap="round" fill="none"/>
 </svg>`);
 
-/* ================= SISTEMA AUDIO (MP3 + SYNTH WEB AUDIO) ================= */
+/* ================= AUDIO (arena.mp3 / boss battle.mp3 + FALLBACK SYNTH) ================= */
 let audioMuted = false;
 let audioCtx = null;
 let synthTimer = null;
@@ -503,12 +603,11 @@ function stopAllMusic() {
 function startGauntletMusic() {
   stopAllMusic();
   currentMusicMode = "gauntlet";
-  document.getElementById("trackLabel").textContent = "♪ Tema: Arena";
+  document.getElementById("trackLabel").textContent = "♪ Musica: Arena";
   if (audioMuted) return;
 
   gauntletAudio.volume = 0.35;
   gauntletAudio.play().catch(() => {
-    // Fallback sintetizzato se arena_theme.mp3 non esiste
     const notes = [220, 261.6, 329.6, 261.6, 246.9, 293.7, 349.2, 293.7];
     let step = 0;
     synthTimer = setInterval(() => {
@@ -520,10 +619,9 @@ function startGauntletMusic() {
 }
 
 function interruptAndStartBossMusic() {
-  // Interruzione brusca della prima canzone con effetto stacco
   stopAllMusic();
   currentMusicMode = "boss";
-  document.getElementById("trackLabel").textContent = "♪ BOSS: Battle";
+  document.getElementById("trackLabel").textContent = "♪ Musica: Battle";
 
   if (!audioMuted) {
     playTone(110, 0.45, "sawtooth", 0.16);
@@ -534,7 +632,6 @@ function interruptAndStartBossMusic() {
     if (audioMuted || currentMusicMode !== "boss") return;
     bossAudio.volume = 0.42;
     bossAudio.play().catch(() => {
-      // Tema boss frenetico in stile giullare caotico
       const chaosScale = [293.7, 311.1, 349.2, 415.3, 440, 415.3, 349.2, 311.1, 587.3, 440, 415.3, 349.2];
       let step = 0;
       synthTimer = setInterval(() => {
@@ -545,7 +642,7 @@ function interruptAndStartBossMusic() {
         step++;
       }, 175);
     });
-  }, 450);
+  }, 420);
 }
 
 function toggleAudioMute() {
@@ -565,11 +662,18 @@ let level = 1;
 let lives = 3;
 let stageTimer = null;
 let stageLoop = null;
+let stageExtraTimeout = null;
+let returnToIntroTimeout = null;
 let stageBusy = false;
 
 function clearStageTimers() {
   if (stageTimer) { clearInterval(stageTimer); stageTimer = null; }
   if (stageLoop) { clearInterval(stageLoop); stageLoop = null; }
+  if (stageExtraTimeout) { clearTimeout(stageExtraTimeout); stageExtraTimeout = null; }
+}
+
+function clearReturnTimeout() {
+  if (returnToIntroTimeout) { clearTimeout(returnToIntroTimeout); returnToIntroTimeout = null; }
 }
 
 function updateHUD() {
@@ -588,10 +692,31 @@ function updateHUD() {
   }
 }
 
-function startGauntlet() {
+function returnToIntro() {
   clearStageTimers();
+  clearReturnTimeout();
+  stopAllMusic();
+  currentMusicMode = "none";
+  stageBusy = false;
   level = 1;
   lives = 3;
+
+  document.body.classList.remove("boss-mode");
+  document.getElementById("bossBanner").classList.add("hidden");
+  document.getElementById("arenaScreen").classList.add("hidden");
+  document.getElementById("endScreen").classList.add("hidden");
+  document.getElementById("introScreen").classList.remove("hidden");
+  document.getElementById("trackLabel").textContent = "♪ Musica: Pronta";
+  updateHUD();
+}
+
+function startGauntlet() {
+  clearStageTimers();
+  clearReturnTimeout();
+  level = 1;
+  lives = 3;
+  stageBusy = false;
+
   document.body.classList.remove("boss-mode");
   document.getElementById("introScreen").classList.add("hidden");
   document.getElementById("endScreen").classList.add("hidden");
@@ -602,7 +727,7 @@ function startGauntlet() {
 }
 
 function startStageTimer(seconds, onTimeout) {
-  clearStageTimers();
+  if (stageTimer) { clearInterval(stageTimer); stageTimer = null; }
   const fill = document.getElementById("timerFill");
   fill.style.width = "100%";
   const totalMs = seconds * 1000;
@@ -613,7 +738,7 @@ function startStageTimer(seconds, onTimeout) {
     const pct = Math.max(0, 100 - (elapsed / totalMs) * 100);
     fill.style.width = pct + "%";
     if (elapsed >= totalMs) {
-      clearStageTimers();
+      if (stageTimer) { clearInterval(stageTimer); stageTimer = null; }
       onTimeout();
     }
   }, 60);
@@ -632,7 +757,7 @@ function stageWin() {
   }
 
   level++;
-  setTimeout(() => {
+  stageExtraTimeout = setTimeout(() => {
     stageBusy = false;
     loadLevel(level);
   }, 650);
@@ -643,7 +768,7 @@ function stageFail(reason) {
   stageBusy = true;
   clearStageTimers();
   lives--;
-  playTone(140, 0.35, "sawtooth", 0.14);
+  playTone(140, 0.35, "sawtooth", 0.15);
   updateHUD();
 
   if (lives <= 0) {
@@ -652,33 +777,43 @@ function stageFail(reason) {
   }
 
   document.getElementById("stageDesc").textContent = `${reason} — Riprova il Livello ${level}!`;
-  setTimeout(() => {
+  stageExtraTimeout = setTimeout(() => {
     stageBusy = false;
     loadLevel(level);
-  }, 1100);
+  }, 1150);
 }
 
 function finishGauntlet(victory, reason = "") {
   clearStageTimers();
+  clearReturnTimeout();
   stopAllMusic();
   currentMusicMode = "none";
   document.getElementById("arenaScreen").classList.add("hidden");
   document.getElementById("endScreen").classList.remove("hidden");
 
+  const crest = document.getElementById("endCrest");
   const title = document.getElementById("endTitle");
   const msg = document.getElementById("endMsg");
+
   if (victory) {
+    crest.textContent = "TRIONFO DELLA CORTE";
     title.textContent = "CHAOX SCONFITTO!";
-    title.style.color = "var(--gold)";
-    msg.textContent = "Hai superato tutte e 10 le prove dell'Arena e spezzato il dominio del giullare Chaox!";
+    title.style.color = "var(--gold-light)";
+    msg.textContent = "Hai superato tutte le prove dell'Arena e abbattuto il giullare Chaox!";
   } else {
-    title.textContent = "SCONFITTO NELL'ARENA";
-    title.style.color = "var(--crimson)";
+    crest.textContent = "CADUTA NELL'ARENA";
+    title.textContent = "SCONFITTO!";
+    title.style.color = "var(--crimson-bright)";
     msg.textContent = `${reason || "Hai esaurito le vite."} Ti sei fermato al Livello ${level} su 10.`;
   }
+
+  // Ritorna automaticamente alla schermata iniziale al termine della battaglia
+  returnToIntroTimeout = setTimeout(() => {
+    returnToIntro();
+  }, 2800);
 }
 
-/* ================= CARICAMENTO LIVELLI 1 - 10 ================= */
+/* ================= LIVELLI 1 - 10 ================= */
 function loadLevel(lvl) {
   stageBusy = false;
   updateHUD();
@@ -699,9 +834,10 @@ function loadLevel(lvl) {
 
 /* LIVELLO 1: Bersagli */
 function level1Targets(canvas) {
-  document.getElementById("stageTitle").textContent = "Livello 1 · Riflessi dell'Arena";
-  document.getElementById("stageDesc").textContent = "Colpisci 8 sfere infuocate prima che scada il tempo.";
-  let hits = 0, goal = 8;
+  document.getElementById("stageTitle").textContent = "Livello 1 · Riflessi della Corte";
+  document.getElementById("stageDesc").textContent = "Colpisci 8 sfere auree prima che scada il tempo.";
+  let hits = 0;
+  const goal = 8;
   document.getElementById("stageCounter").textContent = `Colpiti: 0 / ${goal}`;
 
   const field = document.createElement("div");
@@ -710,10 +846,12 @@ function level1Targets(canvas) {
 
   function spawnOrb() {
     field.innerHTML = "";
+    const maxX = Math.max(20, field.clientWidth - 68);
+    const maxY = Math.max(20, field.clientHeight - 68);
     const orb = document.createElement("div");
     orb.className = "target-orb";
-    orb.style.left = (15 + Math.random() * 470) + "px";
-    orb.style.top = (15 + Math.random() * 235) + "px";
+    orb.style.left = (10 + Math.random() * maxX) + "px";
+    orb.style.top = (10 + Math.random() * maxY) + "px";
     orb.onclick = () => {
       hits++;
       playTone(440 + hits * 35, 0.1, "sine", 0.08);
@@ -756,7 +894,7 @@ function level2Memory(canvas) {
           if (matched === 4) stageWin();
         } else {
           lock = true;
-          setTimeout(() => {
+          stageExtraTimeout = setTimeout(() => {
             open.forEach(x => { x.el.classList.remove("open"); x.el.textContent = "?"; });
             open = [];
             lock = false;
@@ -769,11 +907,11 @@ function level2Memory(canvas) {
   startStageTimer(16, () => stageFail("Troppo lento con le carte!"));
 }
 
-/* LIVELLO 3: Sequenza di Simone */
+/* LIVELLO 3: Sequenza */
 function level3Simon(canvas) {
   document.getElementById("stageTitle").textContent = "Livello 3 · Ritmo Ipnotico";
   document.getElementById("stageDesc").textContent = "Osserva la sequenza di 5 colori e ripetila nell'ordine esatto.";
-  const colors = ["#e11d48", "#f97316", "#22c55e", "#38bdf8"];
+  const colors = ["#c81d38", "#f5c84c", "#16a34a", "#2563eb"];
   const seq = Array.from({ length: 5 }, () => Math.floor(Math.random() * 4));
   let userStep = 0, accepting = false;
   document.getElementById("stageCounter").textContent = "Passo: 0 / 5";
@@ -808,22 +946,24 @@ function level3Simon(canvas) {
   }
 
   let i = 0;
-  const showInt = setInterval(() => {
+  stageLoop = setInterval(() => {
     flash(seq[i]);
     i++;
     if (i >= seq.length) {
-      clearInterval(showInt);
+      clearInterval(stageLoop);
+      stageLoop = null;
       accepting = true;
       startStageTimer(12, () => stageFail("Tempo scaduto nella sequenza!"));
     }
   }, 520);
 }
 
-/* LIVELLO 4: Calcolo Rapido */
+/* LIVELLO 4: Calcolo */
 function level4Math(canvas) {
   document.getElementById("stageTitle").textContent = "Livello 4 · Calcolo Sotto Pressione";
   document.getElementById("stageDesc").textContent = "Risolvi 5 calcoli consecutivi senza sbagliare.";
-  let solved = 0, goal = 5;
+  let solved = 0;
+  const goal = 5;
   document.getElementById("stageCounter").textContent = `Risolti: 0 / ${goal}`;
 
   const box = document.createElement("div");
@@ -863,62 +1003,98 @@ function level4Math(canvas) {
   startStageTimer(15, () => stageFail("Tempo scaduto!"));
 }
 
-/* LIVELLO 5: Schiva le Lame */
+/* LIVELLO 5: Schiva le Lame (FIX COMPLETO) */
 function level5Dodge(canvas) {
   document.getElementById("stageTitle").textContent = "Livello 5 · Pioggia di Lame";
-  document.getElementById("stageDesc").textContent = "Muovi il mouse nell'arena e sopravvivi per 11 secondi!";
-  document.getElementById("stageCounter").textContent = "Sopravvivi!";
+  document.getElementById("stageDesc").textContent = "Muovi cursore o dito nell'arena e schiva le lame per 11 secondi!";
+  document.getElementById("stageCounter").textContent = "Schiva le lame!";
 
   const field = document.createElement("div");
   field.className = "playfield";
   canvas.appendChild(field);
 
+  const w = field.clientWidth || 560;
+  const h = field.clientHeight || 330;
+  let px = w / 2;
+  let py = h * 0.72;
+
   const player = document.createElement("div");
   player.className = "dodge-player";
-  let px = 280, py = 160;
   player.style.left = px + "px";
   player.style.top = py + "px";
   field.appendChild(player);
 
-  field.onmousemove = (e) => {
+  function updatePointer(clientX, clientY) {
     const rect = field.getBoundingClientRect();
-    px = Math.max(14, Math.min(rect.width - 14, e.clientX - rect.left));
-    py = Math.max(14, Math.min(rect.height - 14, e.clientY - rect.top));
+    px = Math.max(16, Math.min(rect.width - 16, clientX - rect.left));
+    py = Math.max(16, Math.min(rect.height - 16, clientY - rect.top));
     player.style.left = px + "px";
     player.style.top = py + "px";
+  }
+
+  field.onmousemove = (e) => updatePointer(e.clientX, e.clientY);
+  field.ontouchmove = (e) => {
+    if (e.touches && e.touches[0]) {
+      updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+    }
   };
 
   const hazards = [];
+  const startTime = Date.now();
+
+  function spawnBlade() {
+    const curW = field.clientWidth || w;
+    const el = document.createElement("div");
+    el.className = "hazard";
+    el.textContent = "✦";
+    const obj = {
+      el,
+      x: 18 + Math.random() * Math.max(20, curW - 36),
+      y: -14,
+      vy: 3.6 + Math.random() * 2.4
+    };
+    el.style.left = obj.x + "px";
+    el.style.top = obj.y + "px";
+    field.appendChild(el);
+    hazards.push(obj);
+  }
+
+  // Genera subito due lame così sono visibili fin dal primo istante
+  spawnBlade();
+  spawnBlade();
+
   let tick = 0;
   stageLoop = setInterval(() => {
     tick++;
-    if (tick % 10 === 0) {
-      const h = document.createElement("div");
-      h.className = "hazard";
-      const obj = { el: h, x: Math.random() * 540, y: -15, vy: 3.4 + Math.random() * 2.5 };
-      h.style.left = obj.x + "px";
-      h.style.top = obj.y + "px";
-      field.appendChild(h);
-      hazards.push(obj);
-    }
+    if (tick % 9 === 0) spawnBlade();
+
+    const curH = field.clientHeight || h;
+    const gracePassed = (Date.now() - startTime) > 550;
+
     for (let i = hazards.length - 1; i >= 0; i--) {
-      const h = hazards[i];
-      h.y += h.vy;
-      h.el.style.top = h.y + "px";
-      if (Math.hypot(h.x + 11 - px, h.y + 11 - py) < 22) {
+      const bz = hazards[i];
+      bz.y += bz.vy;
+      bz.el.style.top = bz.y + "px";
+
+      const dist = Math.hypot((bz.x + 13) - px, (bz.y + 13) - py);
+      if (gracePassed && dist < 24) {
         stageFail("Colpito da una lama!");
         return;
       }
-      if (h.y > 330) { h.el.remove(); hazards.splice(i, 1); }
+
+      if (bz.y > curH + 20) {
+        bz.el.remove();
+        hazards.splice(i, 1);
+      }
     }
-  }, 30);
+  }, 28);
 
   startStageTimer(11, () => stageWin());
 }
 
 /* LIVELLO 6: Codice Segreto */
 function level6Code(canvas) {
-  document.getElementById("stageTitle").textContent = "Livello 6 · Il Lucchetto Cremisi";
+  document.getElementById("stageTitle").textContent = "Livello 6 · Il Lucchetto Reale";
   document.getElementById("stageDesc").textContent = "Scopri il codice a 3 cifre (1-6) in massimo 6 tentativi.";
   const secret = [1, 2, 3].map(() => 1 + Math.floor(Math.random() * 6));
   let tries = 0;
@@ -946,15 +1122,15 @@ function level6Code(canvas) {
 
     const log = document.getElementById("codeLog");
     log.innerHTML = `<div>[${guess.join("-")}] → <b>${exact}</b> cifre al posto giusto</div>` + log.innerHTML;
-    if (tries >= 6) stageFail(`Codice era ${secret.join("-")}`);
+    if (tries >= 6) stageFail(`Il codice era ${secret.join("-")}`);
   };
   startStageTimer(35, () => stageFail("Tempo scaduto sul lucchetto!"));
 }
 
-/* LIVELLO 7: Tris Lampo */
+/* LIVELLO 7: Tris */
 function level7Tris(canvas) {
-  document.getElementById("stageTitle").textContent = "Livello 7 · Duello di Tris Lampo";
-  document.getElementById("stageDesc").textContent = "Batti la guardia dell'Arena (X contro O).";
+  document.getElementById("stageTitle").textContent = "Livello 7 · Duello di Tris";
+  document.getElementById("stageDesc").textContent = "Batti la guardia di corte (X contro O).";
   document.getElementById("stageCounter").textContent = "Vinci la mano";
   const board = Array(9).fill("");
   const wins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
@@ -976,7 +1152,7 @@ function level7Tris(canvas) {
         board[i] = "X";
         if (check("X")) { render(); stageWin(); return; }
         const empty = board.map((x, idx) => x === "" ? idx : -1).filter(x => x !== -1);
-        if (empty.length === 0) { stageFail("Pareggio! Devi vincere per passare."); return; }
+        if (empty.length === 0) { stageFail("Pareggio! Devi vincere per avanzare."); return; }
         const botMove = empty[Math.floor(Math.random() * empty.length)];
         board[botMove] = "O";
         render();
@@ -1013,10 +1189,10 @@ function level8OddOne(canvas) {
   startStageTimer(9, () => stageFail("Non hai trovato l'intruso!"));
 }
 
-/* LIVELLO 9: Labirinto Cieco */
+/* LIVELLO 9: Labirinto */
 function level9Maze(canvas) {
   document.getElementById("stageTitle").textContent = "Livello 9 · Sentiero Fantasma";
-  document.getElementById("stageDesc").textContent = "Memorizza il sentiero arancione e cliccalo dal basso verso l'alto!";
+  document.getElementById("stageDesc").textContent = "Memorizza il sentiero dorato e cliccalo dal basso verso l'alto!";
   const path = [];
   let col = Math.floor(Math.random() * 5);
   for (let r = 4; r >= 0; r--) {
@@ -1049,7 +1225,7 @@ function level9Maze(canvas) {
           document.getElementById("stageCounter").textContent = `Celle: ${progress} / ${uniquePath.length}`;
           if (progress >= uniquePath.length) stageWin();
         } else {
-          stageFail("Sei caduto nell'abisso!");
+          stageFail("Hai messo piede fuori sentiero!");
         }
       };
       cells[key] = el;
@@ -1057,40 +1233,39 @@ function level9Maze(canvas) {
     }
   }
 
-  setTimeout(() => {
+  stageExtraTimeout = setTimeout(() => {
     Object.values(cells).forEach(el => el.classList.remove("path-show"));
     canClick = true;
     startStageTimer(14, () => stageFail("Tempo scaduto nel labirinto!"));
   }, 2400);
 }
 
-/* ================= LIVELLO 10: BOSS FINALE CHAOX ================= */
+/* ================= LIVELLO 10: BOSS FINALE CHAOX (DIFFICOLTÀ ALTA) ================= */
 function triggerBossLevel10(canvas) {
-  // 1. Interrompe la canzone precedente e fa partire quella nuova di Chaox
   interruptAndStartBossMusic();
   document.body.classList.add("boss-mode");
 
   const banner = document.getElementById("bossBanner");
   banner.classList.remove("hidden");
 
-  setTimeout(() => {
+  stageExtraTimeout = setTimeout(() => {
     banner.classList.add("hidden");
     startChaoxBossFight(canvas);
-  }, 2600);
+  }, 2400);
 }
 
 function startChaoxBossFight(canvas) {
   document.getElementById("stageTitle").textContent = "LIVELLO 10 · BOSS CHAOX";
-  document.getElementById("stageDesc").textContent = "Sconfiggi Chaox riducendo a zero i suoi 300 HP!";
-  let bossHp = 300;
-  const maxHp = 300;
+  document.getElementById("stageDesc").textContent = "Azzera i 450 HP di Chaox in 24s! Ogni errore infligge danno a TE.";
+  let bossHp = 450;
+  const maxHp = 450;
   document.getElementById("stageCounter").textContent = `HP Chaox: ${bossHp} / ${maxHp}`;
 
   canvas.innerHTML = `
     <div class="boss-hud">
       <img src="Favicon2.png" alt="Chaox" class="chaox-avatar" onerror="this.src=CHAOX_SVG">
       <div class="boss-hp-bar"><div class="boss-hp-fill" id="bossHpFill"></div></div>
-      <div class="chaox-quote" id="chaoxQuote">«Vediamo se riesci a colpirmi tra le mie illusioni!»</div>
+      <div class="chaox-quote" id="chaoxQuote">«Quattro illusioni, zero pietà! Colpisci quello vero!»</div>
     </div>
     <div id="bossArena" style="width:100%;display:flex;flex-direction:column;align-items:center"></div>
   `;
@@ -1098,94 +1273,181 @@ function startChaoxBossFight(canvas) {
   const arena = document.getElementById("bossArena");
   const quoteEl = document.getElementById("chaoxQuote");
   const hpFill = document.getElementById("bossHpFill");
+  let phaseInterval = null;
 
-  function damageChaox(dmg, newQuote) {
+  function clearPhaseInterval() {
+    if (phaseInterval) { clearInterval(phaseInterval); phaseInterval = null; }
+  }
+
+  function damageChaox(dmg, nextQuote) {
     bossHp = Math.max(0, bossHp - dmg);
     hpFill.style.width = (bossHp / maxHp * 100) + "%";
     document.getElementById("stageCounter").textContent = `HP Chaox: ${bossHp} / ${maxHp}`;
     playTone(587.3, 0.16, "square", 0.12);
 
     if (bossHp <= 0) {
+      clearPhaseInterval();
       stageWin();
       return true;
     }
-    quoteEl.textContent = newQuote;
+    quoteEl.textContent = nextQuote;
     return false;
   }
 
+  function punishPlayer(msg) {
+    clearPhaseInterval();
+    stageFail(msg);
+  }
+
   function nextChaoxPhase() {
+    clearPhaseInterval();
     if (stageBusy || bossHp <= 0) return;
     arena.innerHTML = "";
-    const phase = Math.floor(Math.random() * 3);
+
+    const phase = Math.floor(Math.random() * 4);
 
     if (phase === 0) {
-      // Attacco 1: Colpisci il vero Chaox tra 4 cloni
-      quoteEl.textContent = "«Quale di noi è il vero Chaox? Hihihi!»";
-      const real = Math.floor(Math.random() * 4);
+      // Fase 1: 5 cloni senza colore diverso che scambiano posto!
+      quoteEl.textContent = "«Si mescolano! Segui il vero Chaox o esploderai!»";
+      let realIdx = Math.floor(Math.random() * 5);
       const row = document.createElement("div");
       row.className = "chaos-clones";
-      for (let i = 0; i < 4; i++) {
+
+      const btns = [];
+      for (let i = 0; i < 5; i++) {
         const b = document.createElement("button");
         b.className = "clone-btn";
-        b.innerHTML = `<img src="Favicon2.png" alt="Clone" onerror="this.src=CHAOX_SVG">`;
-        if (i !== real) b.style.filter = "hue-rotate(140deg)";
+        b.innerHTML = `<img src="Favicon2.png" alt="Chaox" onerror="this.src=CHAOX_SVG">`;
         b.onclick = () => {
-          if (i === real) {
-            if (!damageChaox(75, "«Ahi! Colpo fortunato!»")) nextChaoxPhase();
+          if (i === realIdx) {
+            if (!damageChaox(75, "«Che occhio! Ma non è finita!»")) nextChaoxPhase();
           } else {
-            stageFail("Hai colpito un'illusione esplosiva di Chaox!");
+            punishPlayer("Era un clone esplosivo di Chaox!");
           }
         };
         row.appendChild(b);
+        btns.push(b);
       }
       arena.appendChild(row);
+
+      let swaps = 0;
+      phaseInterval = setInterval(() => {
+        swaps++;
+        const a = Math.floor(Math.random() * 5);
+        const b = Math.floor(Math.random() * 5);
+        if (a !== b) {
+          row.insertBefore(btns[a], btns[b]);
+          if (realIdx === a) realIdx = b;
+          else if (realIdx === b) realIdx = a;
+        }
+        if (swaps >= 6) clearPhaseInterval();
+      }, 360);
+
     } else if (phase === 1) {
-      // Attacco 2: Disinnesca 5 sfere caotiche al volo
-      quoteEl.textContent = "«Schiaccia le mie bombe prima che esplodano!»";
-      let popped = 0;
-      const box = document.createElement("div");
-      box.style.cssText = "display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:12px";
-      for (let i = 0; i < 5; i++) {
+      // Fase 2: Disinnesca 6 bombe entro 5.5 secondi!
+      quoteEl.textContent = "«6 bombe in 5.5 secondi! Muoviti!»";
+      let defused = 0;
+      let bombLeft = 5.5;
+
+      const info = document.createElement("div");
+      info.style.cssText = "font-family:'Cinzel',serif;color:var(--gold-light);margin-bottom:6px";
+      info.textContent = `Tempo bombe: ${bombLeft.toFixed(1)}s`;
+      arena.appendChild(info);
+
+      const grid = document.createElement("div");
+      grid.className = "bomb-grid";
+
+      for (let i = 0; i < 6; i++) {
         const btn = document.createElement("button");
-        btn.className = "btn primary";
-        btn.textContent = "💣 CAOS";
+        btn.className = "btn";
+        btn.textContent = "💣 INNESCO";
         btn.onclick = () => {
+          if (btn.disabled) return;
           btn.disabled = true;
-          btn.textContent = "💥 OK";
-          popped++;
-          if (popped === 5) {
-            if (!damageChaox(75, "«Le mie bombe! Non è possibile!»")) nextChaoxPhase();
+          btn.textContent = "✦ OK";
+          defused++;
+          playTone(480 + defused * 50, 0.09, "triangle", 0.1);
+          if (defused >= 6) {
+            if (!damageChaox(75, "«Tutte disinnescate?! Impossibile!»")) nextChaoxPhase();
           }
         };
-        box.appendChild(btn);
+        grid.appendChild(btn);
       }
-      arena.appendChild(box);
-    } else {
-      // Attacco 3: Scegli la carta dorata di Chaox
-      quoteEl.textContent = "«Pesca l'unica carta d'ORO, se hai coraggio!»";
-      const winCard = Math.floor(Math.random() * 3);
+      arena.appendChild(grid);
+
+      phaseInterval = setInterval(() => {
+        bombLeft -= 0.1;
+        info.textContent = `Tempo bombe: ${Math.max(0, bombLeft).toFixed(1)}s`;
+        if (bombLeft <= 0 && defused < 6) {
+          punishPlayer("Le bombe di Chaox ti sono esplose in faccia!");
+        }
+      }, 100);
+
+    } else if (phase === 2) {
+      // Fase 3: 4 carte mescolate - solo 1 è d'Oro, le altre sono Veleno/Teschio
+      quoteEl.textContent = "«Quattro carte, una sola d'Oro. Scegli bene!»";
+      const types = ["GOLD", "POISON", "SKULL", "POISON"].sort(() => Math.random() - 0.5);
       const row = document.createElement("div");
-      row.style.cssText = "display:flex;gap:14px;margin-top:12px";
-      for (let i = 0; i < 3; i++) {
+      row.style.cssText = "display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:12px";
+
+      types.forEach(t => {
         const c = document.createElement("button");
         c.className = "mem-card";
-        c.textContent = i === winCard ? "★" : "☠";
+        c.textContent = "🂠";
         c.onclick = () => {
-          if (i === winCard) {
-            if (!damageChaox(75, "«Noo! Il mio cilindro sta bruciando!»")) nextChaoxPhase();
+          c.classList.add("open");
+          if (t === "GOLD") {
+            c.textContent = "♛";
+            if (!damageChaox(75, "«La mia carta reale! Ahi!»")) nextChaoxPhase();
           } else {
-            stageFail("Hai pescato il Teschio del Giullare!");
+            c.textContent = t === "SKULL" ? "☠" : "🧪";
+            punishPlayer("Hai pescato una carta maledetta di Chaox!");
           }
         };
         row.appendChild(c);
-      }
+      });
       arena.appendChild(row);
+
+    } else {
+      // Fase 4: Ordine di Chaox con etichette mescolate
+      const targets = [
+        { key: "ORO", label: "♛ ORO" },
+        { key: "CREMISI", label: "♦ CREMISI" },
+        { key: "SMERALDO", label: "♣ SMERALDO" },
+        { key: "CORONA", label: "👑 CORONA" }
+      ];
+      const chosen = targets[Math.floor(Math.random() * targets.length)];
+      quoteEl.textContent = `«Premi il sigillo [${chosen.key}]! Non farti ingannare!»`;
+
+      const shuffled = [...targets].sort(() => Math.random() - 0.5);
+      const grid = document.createElement("div");
+      grid.className = "cmd-grid";
+
+      shuffled.forEach(item => {
+        const btn = document.createElement("button");
+        btn.className = "btn";
+        btn.textContent = item.label;
+        btn.onclick = () => {
+          if (item.key === chosen.key) {
+            if (!damageChaox(75, "«Hai ubbidito al comando... ma ti costerà!»")) nextChaoxPhase();
+          } else {
+            punishPlayer(`Hai premuto ${item.key} anziché ${chosen.key}!`);
+          }
+        };
+        grid.appendChild(btn);
+      });
+      arena.appendChild(grid);
     }
   }
 
   nextChaoxPhase();
-  startStageTimer(38, () => stageFail("Chaox ti ha sopraffatto allo scadere del tempo!"));
+  startStageTimer(24, () => {
+    clearPhaseInterval();
+    stageFail("Chaox ha esaurito il tuo tempo!");
+  });
 }
+
+updateHUD();
 </script>
 </body>
 </html>

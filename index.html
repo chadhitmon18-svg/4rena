@@ -560,52 +560,54 @@ body.boss-mode .arena-box{
 
 .chaox-bouncer{
   position:absolute;
-  width:54px;
-  height:54px;
+  width:84px;
+  height:84px;
   object-fit:contain;
   pointer-events:none;
-  filter:drop-shadow(0 0 14px rgba(255,51,85,0.85));
+  filter:drop-shadow(0 0 18px rgba(255,51,85,0.9));
   z-index:5;
 }
 
 .card-suit-proj{
   position:absolute;
   font-family:'Cinzel', serif;
-  font-size:24px;
+  font-size:38px;
+  line-height:1;
   font-weight:900;
   color:var(--gold-light);
-  text-shadow:0 0 12px rgba(255,51,85,0.9);
+  text-shadow:0 0 14px rgba(255,51,85,0.95);
   pointer-events:none;
   z-index:4;
 }
 
 .boss-bomb{
   position:absolute;
-  width:42px;
-  height:42px;
+  width:64px;
+  height:64px;
   border-radius:50%;
   display:flex;
   align-items:center;
   justify-content:center;
-  font-size:20px;
+  font-size:32px;
+  line-height:1;
   pointer-events:none;
   z-index:4;
   transition:transform .12s ease;
 }
 
 .boss-bomb.armed{
-  background:radial-gradient(circle, rgba(245,200,76,0.25), rgba(200,29,56,0.12));
+  background:radial-gradient(circle, rgba(245,200,76,0.3), rgba(200,29,56,0.16));
   border:2px dashed var(--gold);
-  opacity:0.85;
+  opacity:0.9;
 }
 
 .boss-bomb.detonating{
   background:radial-gradient(circle, #fff3b0, var(--crimson-bright), #5c0412);
   border:2px solid #fff8e7;
-  box-shadow:0 0 22px rgba(255,51,85,0.95);
-  transform:scale(1.22);
+  box-shadow:0 0 26px rgba(255,51,85,0.98);
+  transform:scale(1.25);
 }
-
+  
 .ha-laugh-proj{
   position:absolute;
   font-family:'Cinzel', serif;
@@ -1624,18 +1626,18 @@ function startChaoxBossFight(canvas) {
     const player = attachYellowOrb(field);
     const startTs = Date.now();
     const isSafe = () => (Date.now() - startTs) < 450;
-
+    
     if (curPhase === 0) {
-      // FASE 1: Chaox rimbalza per il riquadro
-      document.getElementById("stageDesc").textContent = "Fase 1 · Chaox rimbalza ovunque! Schivalo con la sfera gialla!";
+      // FASE 1: Chaox più grande rimbalza per il riquadro
+      document.getElementById("stageDesc").textContent = "Fase 1 · Chaox gigante rimbalza ovunque! Schivalo con la sfera gialla!";
       const w = field.clientWidth || 560;
       const h = field.clientHeight || 320;
       const bouncer = {
-        x: w * 0.2,
-        y: h * 0.2,
-        vx: 4.6,
-        vy: 3.9,
-        size: 54
+        x: w * 0.16,
+        y: h * 0.16,
+        vx: 4.8,
+        vy: 4.1,
+        size: 84
       };
 
       const img = document.createElement("img");
@@ -1665,14 +1667,14 @@ function startChaoxBossFight(canvas) {
         const p = player.getPos();
         const cx = bouncer.x + bouncer.size / 2;
         const cy = bouncer.y + bouncer.size / 2;
-        if (!isSafe() && Math.hypot(cx - p.x, cy - p.y) < 33) {
+        if (!isSafe() && Math.hypot(cx - p.x, cy - p.y) < 47) {
           hurtPlayer("Chaox ti ha travolto mentre rimbalzava!");
         }
       }, 24);
 
     } else if (curPhase === 1) {
-      // FASE 2: Chaox scaglia i semi delle carte per il riquadro
-      document.getElementById("stageDesc").textContent = "Fase 2 · Semi delle carte in volo! Schivali con la sfera gialla!";
+      // FASE 2: Semi delle carte grandi e ben visibili in volo
+      document.getElementById("stageDesc").textContent = "Fase 2 · Semi delle carte giganti in volo! Schivali con la sfera gialla!";
       const suits = ["♠", "♥", "♦", "♣"];
       const projs = [];
 
@@ -1686,8 +1688,8 @@ function startChaoxBossFight(canvas) {
 
         const obj = {
           el,
-          x: fromTop ? 20 + Math.random() * Math.max(20, cw - 40) : (Math.random() > 0.5 ? -18 : cw + 10),
-          y: fromTop ? -18 : 20 + Math.random() * Math.max(20, ch - 40),
+          x: fromTop ? 24 + Math.random() * Math.max(24, cw - 64) : (Math.random() > 0.5 ? -28 : cw + 12),
+          y: fromTop ? -28 : 24 + Math.random() * Math.max(24, ch - 64),
           vx: fromTop ? (Math.random() - 0.5) * 3.4 : (Math.random() > 0.5 ? 4.2 : -4.2),
           vy: fromTop ? (3.6 + Math.random() * 2.2) : ((Math.random() - 0.5) * 3.0)
         };
@@ -1715,12 +1717,12 @@ function startChaoxBossFight(canvas) {
           pr.el.style.left = pr.x + "px";
           pr.el.style.top = pr.y + "px";
 
-          if (!isSafe() && Math.hypot((pr.x + 12) - p.x, (pr.y + 12) - p.y) < 23) {
+          if (!isSafe() && Math.hypot((pr.x + 19) - p.x, (pr.y + 19) - p.y) < 30) {
             hurtPlayer("Colpito da un seme delle carte di Chaox!");
             return;
           }
 
-          if (pr.x < -50 || pr.x > cw + 50 || pr.y < -50 || pr.y > ch + 50) {
+          if (pr.x < -60 || pr.x > cw + 60 || pr.y < -60 || pr.y > ch + 60) {
             pr.el.remove();
             projs.splice(i, 1);
           }
@@ -1728,16 +1730,16 @@ function startChaoxBossFight(canvas) {
       }, 25);
 
     } else if (curPhase === 2) {
-      // FASE 3: Appaiono bombe nel riquadro a caso
-      document.getElementById("stageDesc").textContent = "Fase 3 · Bombe casuali! Allontanati quando brillano!";
+      // FASE 3: Bombe grandi e più frequenti nel riquadro a caso
+      document.getElementById("stageDesc").textContent = "Fase 3 · Raffica di bombe casuali! Spostati in fretta!";
       const activeBombs = [];
 
       function spawnRandomBomb() {
         if (finished) return;
         const cw = field.clientWidth || 560;
         const ch = field.clientHeight || 320;
-        const bx = 24 + Math.random() * Math.max(20, cw - 68);
-        const by = 24 + Math.random() * Math.max(20, ch - 68);
+        const bx = 18 + Math.random() * Math.max(20, cw - 82);
+        const by = 18 + Math.random() * Math.max(20, ch - 82);
 
         const el = document.createElement("div");
         el.className = "boss-bomb armed";
@@ -1746,7 +1748,7 @@ function startChaoxBossFight(canvas) {
         el.style.top = by + "px";
         field.appendChild(el);
 
-        const bombObj = { x: bx + 21, y: by + 21, detonated: false, el };
+        const bombObj = { x: bx + 32, y: by + 32, detonated: false, el };
         activeBombs.push(bombObj);
 
         scheduleBossTimeout(() => {
@@ -1757,7 +1759,7 @@ function startChaoxBossFight(canvas) {
           playTone(130, 0.14, "sawtooth", 0.08);
 
           const p = player.getPos();
-          if (!isSafe() && Math.hypot(bombObj.x - p.x, bombObj.y - p.y) < 34) {
+          if (!isSafe() && Math.hypot(bombObj.x - p.x, bombObj.y - p.y) < 46) {
             hurtPlayer("Una bomba casuale di Chaox è esplosa sulla tua sfera!");
             return;
           }
@@ -1766,17 +1768,18 @@ function startChaoxBossFight(canvas) {
             el.remove();
             const idx = activeBombs.indexOf(bombObj);
             if (idx !== -1) activeBombs.splice(idx, 1);
-          }, 360);
-        }, 720);
+          }, 320);
+        }, 560);
       }
 
+      spawnRandomBomb();
       spawnRandomBomb();
       spawnRandomBomb();
       stepLoop = setInterval(() => {
         if (finished) return;
         spawnRandomBomb();
-      }, 650);
-
+      }, 360);
+      
     } else {
       // FASE 4: Chaox va a lato del riquadro e tira "HA HA" orizzontalmente
       document.getElementById("stageDesc").textContent = "Fase 4 · Chaox sul lato spara 'HA HA'! Schiva le risate orizzontali!";

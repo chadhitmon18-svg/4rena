@@ -677,7 +677,47 @@ body.boss-mode .arena-box{
   font-weight:700;
   color:var(--gold-light);
 }
- 
+
+.seal-target{
+  position:absolute;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Cinzel', serif;
+  font-size:20px;
+  font-weight:900;
+  color:#240710;
+  background:radial-gradient(circle at 35% 30%, #fff8d6, var(--gold) 65%, #b88214 100%);
+  border:2px solid #fff8e7;
+  box-shadow:0 0 18px rgba(245,200,76,0.85);
+  transform:translate(-50%, -50%);
+  pointer-events:none;
+  z-index:4;
+}
+
+.crimson-thorn{
+  position:absolute;
+  width:44px;
+  height:44px;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Cinzel', serif;
+  font-size:20px;
+  font-weight:900;
+  color:#fff8e7;
+  background:linear-gradient(135deg, rgba(200,29,56,0.92), rgba(92,4,18,0.95));
+  border:2px solid var(--crimson-bright);
+  box-shadow:0 0 14px rgba(255,51,85,0.75);
+  pointer-events:none;
+  z-index:4;
+}
+
+  
 @media(max-width:640px){
   .ladder{grid-template-columns:repeat(2, 1fr)}
   .mem-grid{grid-template-columns:repeat(4, 66px)}
@@ -1324,51 +1364,168 @@ function level5Dodge(canvas) {
   startStageTimer(11, () => stageWin());
 }
 
-/* LIVELLO 6: Nuovo Minigioco — Sigilli d'Oro contro Trappole */
-function level6Code(canvas) {
-  document.getElementById("stageTitle").textContent = "Livello 6 · Sigilli della Corte";
-  document.getElementById("stageDesc").textContent = "Colpisci 7 Sigilli d'Oro (♛) evitando le Trappole Cremisi (☠)!";
-  let score = 0;
-  const goal = 7;
-  document.getElementById("stageCounter").textContent = `Sigilli: 0 / ${goal}`;
+/* LIVELLO 6: */
+function startLevel6SealHunt(canvas) {
+  document.getElementById("stageTitle").textContent = "LIVELLO 6 · CACCIA AI SIGILLI";
+  document.getElementById("stageDesc").textContent = "Guida la sfera gialla sui sigilli d'oro ed evita le spine cremisi!";
 
-  const arena = document.createElement("div");
-  arena.className = "l6-arena";
-  canvas.appendChild(arena);
+  const targetGoal = 6;
+  const timeLimitSec = 10;
+  let collected = 0;
+  let finished = false;
+  let timerId = null;
+  let loopId = null;
 
-  function renderBoard() {
-    arena.innerHTML = "";
-    const pool = ["GOLD", "GOLD", "GOLD", "TRAP", "TRAP", "TRAP"].sort(() => Math.random() - 0.5);
+  document.getElementById("stageCounter").textContent = `Sigilli: ${collected} / ${targetGoal}`;
 
-    pool.forEach((kind) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      if (kind === "GOLD") {
-        btn.className = "l6-token gold-target";
-        btn.textContent = "♛ ORO";
-        btn.onclick = () => {
-          score++;
-          playTone(460 + score * 40, 0.1, "triangle", 0.1);
-          document.getElementById("stageCounter").textContent = `Sigilli: ${score} / ${goal}`;
-          if (score >= goal) {
-            stageWin();
-          } else {
-            renderBoard();
-          }
-        };
-      } else {
-        btn.className = "l6-token trap-target";
-        btn.textContent = "☠ TRAPPOLA";
-        btn.onclick = () => {
-          stageFail("Hai attivato una Trappola Cremisi!");
-        };
-      }
-      arena.appendChild(btn);
-    });
+  canvas.innerHTML = `
+    <div class="boss-stage-box">
+      <div class="playfield" id="lvl6Field"></div>
+    </div>
+  `;
+
+  const field = document.getElementById("lvl6Field");
+  const w = field.clientWidth || 560;
+  const h = field.clientHeight || 320;
+
+  let px = w * 0.5;
+  let py = h * 0.65;
+  const orb = document.createElement("div");
+  orb.className = "boss-player";
+  orb.style.left = px + "px";
+  orb.style.top = py + "px";
+  field.appendChild(orb);
+
+  function moveOrb(clientX, clientY) {
+    const rect = field.getBoundingClientRect();
+    px = Math.max(16, Math.min(rect.width - 16, clientX - rect.left));
+    py = Math.max(16, Math.min(rect.height - 16, clientY - rect.top));
+    orb.style.left = px + "px";
+    orb.style.top = py + "px";
   }
 
-  renderBoard();
-  startStageTimer(11, () => stageFail("Tempo scaduto sui Sigilli della Corte!"));
+  field.onmousemove = (e) => moveOrb(e.clientX, e.clientY);
+  field.ontouchmove = (e) => {
+    if (e.touches && e.touches[0]) moveOrb(e.touches[0].clientX, e.touches[0].clientY);
+  };
+
+  function cleanupLevel6() {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    if (loopId) { clearInterval(loopId); loopId = null; }
+  }
+
+  function failLevel6(msg) {
+    if (finished || stageBusy) return;
+    finished = true;
+    cleanupLevel6();
+    stageFail(msg);
+  }
+
+  function winLevel6() {
+    if (finished || stageBusy) return;
+    finished = true;
+    cleanupLevel6();
+    stageWin();
+  }
+
+  const sealEl = document.createElement("div");
+  sealEl.className = "seal-target";
+  sealEl.textContent = "✦";
+  field.appendChild(sealEl);
+
+  let sealX = w * 0.5;
+  let sealY = h * 0.3;
+
+  function placeSealAwayFromPlayer() {
+    const cw = field.clientWidth || w;
+    const ch = field.clientHeight || h;
+    for (let attempt = 0; attempt < 15; attempt++) {
+      const candX = 36 + Math.random() * Math.max(20, cw - 72);
+      const candY = 36 + Math.random() * Math.max(20, ch - 72);
+      if (Math.hypot(candX - px, candY - py) > 85) {
+        sealX = candX;
+        sealY = candY;
+        break;
+      }
+    }
+    sealEl.style.left = sealX + "px";
+    sealEl.style.top = sealY + "px";
+  }
+
+  placeSealAwayFromPlayer();
+
+  // 3 spine mobili che rimbalzano nell'arena
+  const thorns = [
+    { x: w * 0.18, y: h * 0.22, vx: 3.1, vy: 2.5, size: 44 },
+    { x: w * 0.72, y: h * 0.28, vx: -3.0, vy: 2.8, size: 44 },
+    { x: w * 0.45, y: h * 0.78, vx: 2.7, vy: -3.2, size: 44 }
+  ];
+
+  thorns.forEach((th) => {
+    const el = document.createElement("div");
+    el.className = "crimson-thorn";
+    el.textContent = "✕";
+    el.style.left = th.x + "px";
+    el.style.top = th.y + "px";
+    field.appendChild(el);
+    th.el = el;
+  });
+
+  const fill = document.getElementById("timerFill");
+  fill.style.width = "100%";
+  const startTime = Date.now();
+  const totalMs = timeLimitSec * 1000;
+
+  timerId = setInterval(() => {
+    if (finished) { clearInterval(timerId); return; }
+    const elapsed = Date.now() - startTime;
+    const pct = Math.max(0, 100 - (elapsed / totalMs) * 100);
+    fill.style.width = pct + "%";
+    if (elapsed >= totalMs) {
+      failLevel6("Tempo scaduto prima di raccogliere tutti i 6 sigilli!");
+    }
+  }, 50);
+
+  loopId = setInterval(() => {
+    if (finished) return;
+    const cw = field.clientWidth || w;
+    const ch = field.clientHeight || h;
+
+    // Controllo raccolta sigillo
+    if (Math.hypot(sealX - px, sealY - py) < 34) {
+      collected++;
+      document.getElementById("stageCounter").textContent = `Sigilli: ${collected} / ${targetGoal}`;
+      playTone(580 + collected * 45, 0.1, "triangle", 0.09);
+
+      if (collected >= targetGoal) {
+        winLevel6();
+        return;
+      }
+      placeSealAwayFromPlayer();
+    }
+
+    // Movimento e collisione spine
+    for (let i = 0; i < thorns.length; i++) {
+      const th = thorns[i];
+      th.x += th.vx;
+      th.y += th.vy;
+
+      if (th.x <= 4) { th.x = 4; th.vx = Math.abs(th.vx); }
+      if (th.x >= cw - th.size - 4) { th.x = cw - th.size - 4; th.vx = -Math.abs(th.vx); }
+      if (th.y <= 4) { th.y = 4; th.vy = Math.abs(th.vy); }
+      if (th.y >= ch - th.size - 4) { th.y = ch - th.size - 4; th.vy = -Math.abs(th.vy); }
+
+      th.el.style.left = th.x + "px";
+      th.el.style.top = th.y + "px";
+
+      const tCenterX = th.x + th.size / 2;
+      const tCenterY = th.y + th.size / 2;
+      if (Math.hypot(tCenterX - px, tCenterY - py) < 31) {
+        failLevel6("Hai toccato una spina cremisi durante la caccia ai sigilli!");
+        return;
+      }
+    }
+  }, 24);
 }
 
 /* LIVELLO 7: Tris */

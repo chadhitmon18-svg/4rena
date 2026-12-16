@@ -560,11 +560,11 @@ body.boss-mode .arena-box{
 
 .chaox-bouncer{
   position:absolute;
-  width:84px;
-  height:84px;
+  width:118px;
+  height:118px;
   object-fit:contain;
   pointer-events:none;
-  filter:drop-shadow(0 0 18px rgba(255,51,85,0.9));
+  filter:drop-shadow(0 0 22px rgba(255,51,85,0.95));
   z-index:5;
 }
 
@@ -1628,16 +1628,16 @@ function startChaoxBossFight(canvas) {
     const isSafe = () => (Date.now() - startTs) < 450;
     
     if (curPhase === 0) {
-      // FASE 1: Chaox più grande rimbalza per il riquadro
-      document.getElementById("stageDesc").textContent = "Fase 1 · Chaox gigante rimbalza ovunque! Schivalo con la sfera gialla!";
+      // FASE 1: Chaox ancora più grande rimbalza per il riquadro
+      document.getElementById("stageDesc").textContent = "Fase 1 · Chaox colossale rimbalza ovunque! Schivalo con la sfera gialla!";
       const w = field.clientWidth || 560;
       const h = field.clientHeight || 320;
       const bouncer = {
-        x: w * 0.16,
-        y: h * 0.16,
-        vx: 4.8,
-        vy: 4.1,
-        size: 84
+        x: w * 0.14,
+        y: h * 0.14,
+        vx: 5.0,
+        vy: 4.3,
+        size: 118
       };
 
       const img = document.createElement("img");
@@ -1667,7 +1667,7 @@ function startChaoxBossFight(canvas) {
         const p = player.getPos();
         const cx = bouncer.x + bouncer.size / 2;
         const cy = bouncer.y + bouncer.size / 2;
-        if (!isSafe() && Math.hypot(cx - p.x, cy - p.y) < 47) {
+        if (!isSafe() && Math.hypot(cx - p.x, cy - p.y) < 62) {
           hurtPlayer("Chaox ti ha travolto mentre rimbalzava!");
         }
       }, 24);
@@ -1730,8 +1730,8 @@ function startChaoxBossFight(canvas) {
       }, 25);
 
     } else if (curPhase === 2) {
-      // FASE 3: Bombe grandi e più frequenti nel riquadro a caso
-      document.getElementById("stageDesc").textContent = "Fase 3 · Raffica di bombe casuali! Spostati in fretta!";
+      // FASE 3: Bombe che appaiono molto più velocemente nel riquadro
+      document.getElementById("stageDesc").textContent = "Fase 3 · Tempesta rapida di bombe! Non fermarti mai!";
       const activeBombs = [];
 
       function spawnRandomBomb() {
@@ -1768,18 +1768,20 @@ function startChaoxBossFight(canvas) {
             el.remove();
             const idx = activeBombs.indexOf(bombObj);
             if (idx !== -1) activeBombs.splice(idx, 1);
-          }, 320);
-        }, 560);
+          }, 260);
+        }, 430);
       }
 
+      spawnRandomBomb();
       spawnRandomBomb();
       spawnRandomBomb();
       spawnRandomBomb();
       stepLoop = setInterval(() => {
         if (finished) return;
         spawnRandomBomb();
-      }, 360);
-      
+        if (Math.random() > 0.45) spawnRandomBomb();
+      }, 210);
+
     } else {
       // FASE 4: Chaox va a lato del riquadro e tira "HA HA" orizzontalmente
       document.getElementById("stageDesc").textContent = "Fase 4 · Chaox sul lato spara 'HA HA'! Schiva le risate orizzontali!";
@@ -1791,8 +1793,10 @@ function startChaoxBossFight(canvas) {
       sideChaox.src = "Favicon2.png";
       sideChaox.alt = "Chaox";
       sideChaox.className = "chaox-bouncer";
+      sideChaox.style.width = "72px";
+      sideChaox.style.height = "72px";
       sideChaox.onerror = () => { sideChaox.src = CHAOX_SVG; };
-      const chaoxX = fromLeft ? 8 : Math.max(8, cw - 62);
+      const chaoxX = fromLeft ? 8 : Math.max(8, cw - 80);
       let chaoxY = ch * 0.45;
       sideChaox.style.left = chaoxX + "px";
       sideChaox.style.top = chaoxY + "px";
@@ -1802,22 +1806,22 @@ function startChaoxBossFight(canvas) {
       function shootHaHa() {
         if (finished) return;
         const curH = field.clientHeight || ch;
-        chaoxY = 24 + Math.random() * Math.max(20, curH - 80);
+        chaoxY = 24 + Math.random() * Math.max(20, curH - 90);
         sideChaox.style.top = chaoxY + "px";
 
         const el = document.createElement("div");
         el.className = "ha-laugh-proj";
         el.textContent = "HA HA";
         const dir = fromLeft ? 1 : -1;
-        const startX = fromLeft ? 66 : (cw - 125);
+        const startX = fromLeft ? 78 : (cw - 140);
         el.style.left = startX + "px";
-        el.style.top = (chaoxY + 12) + "px";
+        el.style.top = (chaoxY + 18) + "px";
         field.appendChild(el);
 
         laughs.push({
           el,
           x: startX,
-          y: chaoxY + 12,
+          y: chaoxY + 18,
           vx: dir * (5.2 + Math.random() * 1.8)
         });
         playTone(fromLeft ? 340 : 390, 0.08, "square", 0.05);
@@ -1929,7 +1933,7 @@ function startChaoxBossFight(canvas) {
 updateHUD();
 </script>
 <div style="position:fixed;right:14px;bottom:10px;font-size:12px;color:var(--muted);opacity:0.7;pointer-events:none;z-index:999">
-  Build v1.4 · 16/12 18:55
+  Build v1.5 · 16/12 19:12
 </div>
   
 </body>

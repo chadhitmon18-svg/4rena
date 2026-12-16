@@ -1090,7 +1090,7 @@ function loadLevel(lvl) {
   else if (lvl === 3) level3Simon(canvas);
   else if (lvl === 4) level4Math(canvas);
   else if (lvl === 5) level5Dodge(canvas);
-  else if (lvl === 6) level6Code(canvas);
+  else if (lvl === 6) startLevel6SealHunt(canvas);
   else if (lvl === 7) level7Tris(canvas);
   else if (lvl === 8) level8OddOne(canvas);
   else if (lvl === 9) level9Maze(canvas);
@@ -1364,7 +1364,7 @@ function level5Dodge(canvas) {
   startStageTimer(11, () => stageWin());
 }
 
-/* LIVELLO 6: */
+/* LIVELLO 6 */
 function startLevel6SealHunt(canvas) {
   document.getElementById("stageTitle").textContent = "LIVELLO 6 · CACCIA AI SIGILLI";
   document.getElementById("stageDesc").textContent = "Guida la sfera gialla sui sigilli d'oro ed evita le spine cremisi!";
@@ -2090,7 +2090,7 @@ function startChaoxBossFight(canvas) {
 updateHUD();
 </script>
 <div style="position:fixed;right:14px;bottom:10px;font-size:12px;color:var(--muted);opacity:0.7;pointer-events:none;z-index:999">
-  Build v1.6 · 16/12 19:20
+  Build v1.7 · 16/12 19:25
 </div>
   
 </body>

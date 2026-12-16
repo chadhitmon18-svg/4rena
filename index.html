@@ -438,10 +438,9 @@ body.boss-mode .arena-box{
     «Hihihi! La musica è finita, burattino! Adesso si balla al MIO ritmo!»
   </p>
 </div>
-
-<!-- File audio opzionali (se presenti nella cartella, verranno usati automaticamente) -->
-<audio id="gauntletAudio" src="arena_theme.mp3" loop preload="auto"></audio>
-<audio id="bossAudio" src="chaox_boss.mp3" loop preload="auto"></audio>
+  
+<audio id="gauntletAudio" src="Arena.mp3" loop preload="auto"></audio>
+<audio id="bossAudio" src="Battle.mp3" loop preload="auto"></audio>
 
 <script>
 /* Fallback SVG identico a Favicon2.png in caso di caricamento locale isolato */
@@ -504,7 +503,7 @@ function stopAllMusic() {
 function startGauntletMusic() {
   stopAllMusic();
   currentMusicMode = "gauntlet";
-  document.getElementById("trackLabel").textContent = "♪ Tema: Marcia dell'Arena";
+  document.getElementById("trackLabel").textContent = "♪ Tema: Arena";
   if (audioMuted) return;
 
   gauntletAudio.volume = 0.35;
@@ -524,7 +523,7 @@ function interruptAndStartBossMusic() {
   // Interruzione brusca della prima canzone con effetto stacco
   stopAllMusic();
   currentMusicMode = "boss";
-  document.getElementById("trackLabel").textContent = "♪ BOSS: Sinfonia di CHAOX";
+  document.getElementById("trackLabel").textContent = "♪ BOSS: Battle";
 
   if (!audioMuted) {
     playTone(110, 0.45, "sawtooth", 0.16);

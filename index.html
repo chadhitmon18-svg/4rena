@@ -951,7 +951,7 @@ function clearReturnTimeout() {
 function updateHUD() {
   const heartImg = '<img src="Heart.png" alt="Vita" class="heart-icon" onerror="this.replaceWith(\'♥\')">';
   const heartsHtml = lives > 0
-  ? '<img src="heart.png" alt="Vita" class="heart-icon">'.repeat(lives)
+  ? '<img src="Heart.png" alt="Vita" class="heart-icon">'.repeat(lives)
   : "💀";
   document.getElementById("livesDisplay").innerHTML = `Vite: ${heartsHtml}`;
 

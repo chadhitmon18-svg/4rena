@@ -963,6 +963,18 @@ const buttonSfx = new Audio("Button.mp3");
 buttonSfx.preload = "auto";
 buttonSfx.volume = 0.5;
 
+const winSfx = new Audio("Win.mp3");
+winSfx.preload = "auto";
+winSfx.volume = 0.6;
+
+function playWinSound() {
+  if (typeof audioMuted !== "undefined" && audioMuted) return;
+  try {
+    winSfx.currentTime = 0;
+    winSfx.play().catch(() => {});
+  } catch {}
+}
+
 function playButtonSound() {
   if (typeof audioMuted !== "undefined" && audioMuted) return;
   try {
@@ -1058,8 +1070,7 @@ function stageWin() {
   if (stageBusy) return;
   stageBusy = true;
   clearStageTimers();
-  playTone(523.2, 0.14, "triangle", 0.1);
-  setTimeout(() => playTone(659.3, 0.2, "triangle", 0.1), 110);
+  playWinSound();
 
   if (level >= 10) {
     finishGauntlet(true);
@@ -2135,7 +2146,7 @@ function startChaoxBossFight(canvas) {
 updateHUD();
 </script>
 <div style="position:fixed;right:14px;bottom:10px;font-size:12px;color:var(--muted);opacity:0.7;pointer-events:none;z-index:999">
-  Build v1.11 · 17/12 17:22
+  Build v1.11 · 17/12 17:36
 </div>
   
 </body>

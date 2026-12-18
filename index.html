@@ -1351,11 +1351,14 @@ function level5Dodge(canvas) {
   let px = w / 2;
   let py = h * 0.75;
 
-  const player = document.createElement("div");
-  player.className = "dodge-player";
-  player.style.left = px + "px";
-  player.style.top = py + "px";
-  field.appendChild(player);
+  const player = document.createElement("img");
+  player.src = "King.png";
+  player.alt = "Re";
+  player.className = "dodge-player king-orb";
+  player.draggable = false;
+  player.onerror = () => {
+    player.style.display = "none";
+  };
 
   function updatePointer(clientX, clientY) {
     const rect = field.getBoundingClientRect();
@@ -2157,7 +2160,7 @@ function startChaoxBossFight(canvas) {
 updateHUD();
 </script>
 <div style="position:fixed;right:14px;bottom:10px;font-size:12px;color:var(--muted);opacity:0.7;pointer-events:none;z-index:999">
-  Build v1.15 · 17/12 18:05
+  Build v1.15 · 17/12 18:08
 </div>
   
 </body>

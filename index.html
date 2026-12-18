@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>4rena - Il Gauntlet</title>
-<meta name="description" content="4rena ti pone davanti ad una prova d'onore in cui devi sconfiggere il giullare Chaox.">
+<meta name="description" content="4rena ti pone davanti ad una prova d'onore in cui devi sconfiggere il giullare Bouffon.">
 <link rel="canonical" href="https://chadhitmon18-svg.github.io/4rena/">
 <link rel="icon" type="image/png" sizes="32x32" href="Favicon2.png">
 <link rel="icon" type="image/png" sizes="192x192" href="Favicon2.png">
@@ -789,7 +789,7 @@ body.boss-mode .arena-box{
     <img src="Favicon2.png" alt="Chaox" class="chaox-preview" onerror="this.src=CHAOX_SVG">
     <h1><span>4</span>rena<em>.</em></h1>
     <p style="max-width:640px;margin:0 auto;color:var(--muted);line-height:1.65">
-      Supera la corte dei <b>10 minigiochi</b> a difficoltà crescente con sole <b>3 vite</b>. Al <b>10° livello</b> ti attende il giullare supremo <b>CHAOX</b> nella sua sala del caos: un solo errore lì ti costerà caro!
+      Supera la corte dei <b>10 minigiochi</b> a difficoltà crescente con sole <b>3 vite</b>. Al <b>10° livello</b> ti attende il giullare supremo <b>BOUFFON</b> nella sua sala del caos: un solo errore lì ti costerà caro!
     </p>
 
     <div class="ladder">
@@ -802,7 +802,7 @@ body.boss-mode .arena-box{
       <div class="step">7. Tris</div>
       <div class="step">8. Intruso</div>
       <div class="step">9. Labirinto</div>
-      <div class="step boss">10. CHAOX</div>
+      <div class="step boss">10. BOUFFON</div>
     </div>
 
     <button class="btn primary" onclick="startGauntlet()">Entra nell'Arena</button>
@@ -842,7 +842,7 @@ body.boss-mode .arena-box{
 <!-- OVERLAY INGRESSO BOSS LIVELLO 10 -->
 <div id="bossBanner" class="transition-banner hidden">
   <img src="Favicon2.png" alt="Chaox" style="width:140px;height:140px" onerror="this.src=CHAOX_SVG">
-  <h2>LIVELLO 10: CHAOX</h2>
+  <h2>LIVELLO 10: BOUFFON</h2>
   <p style="max-width:540px;color:var(--gold-light);font-size:18px">
     «Hihihi! La musica della corte è finita, burattino! Ora si gioca senza pietà!»
   </p>
@@ -1144,9 +1144,9 @@ function finishGauntlet(victory, reason = "") {
 
   if (victory) {
     crest.textContent = "TRIONFO DELLA CORTE";
-    title.textContent = "CHAOX SCONFITTO!";
+    title.textContent = "BOUFFON SCONFITTO!";
     title.style.color = "var(--gold-light)";
-    msg.textContent = "Hai superato tutte le prove dell'Arena e abbattuto il giullare Chaox!";
+    msg.textContent = "Hai superato tutte le prove dell'Arena e abbattuto il giullare Bouffon!";
   } else {
     crest.textContent = "CADUTA NELL'ARENA";
     title.textContent = "SCONFITTO!";
@@ -1757,8 +1757,8 @@ function triggerBossLevel10(canvas) {
 }
 
 function startChaoxBossFight(canvas) {
-  document.getElementById("stageTitle").textContent = "LIVELLO 10 · CORTE DI CHAOX";
-  document.getElementById("stageDesc").textContent = "Guida la sfera gialla tra le 4 fasi e colpisci Chaox tra una fase e l'altra!";
+  document.getElementById("stageTitle").textContent = "LIVELLO 10 · CORTE DI BOUFFON";
+  document.getElementById("stageDesc").textContent = "Guida la sfera gialla tra le 4 fasi e colpisci Bouffon tra una fase e l'altra!";
 
   let bossHp = 450;
   const maxHp = 450;
@@ -1768,7 +1768,7 @@ function startChaoxBossFight(canvas) {
   let stepLoop = null;
   let extraTimers = [];
 
-  document.getElementById("stageCounter").textContent = `HP Chaox: ${bossHp} / ${maxHp}`;
+  document.getElementById("stageCounter").textContent = `HP Bouffon: ${bossHp} / ${maxHp}`;
 
   canvas.innerHTML = `
     <div class="boss-stage-box">
@@ -1886,7 +1886,7 @@ function startChaoxBossFight(canvas) {
     
     if (curPhase === 0) {
       // FASE 1: Chaox ancora più grande rimbalza per il riquadro
-      document.getElementById("stageDesc").textContent = "Fase 1 · Chaox colossale rimbalza ovunque! Schivalo con la sfera gialla!";
+      document.getElementById("stageDesc").textContent = "Fase 1 · Bouffon colossale rimbalza ovunque! Schivalo con la sfera gialla!";
       const w = field.clientWidth || 560;
       const h = field.clientHeight || 320;
       const bouncer = {
@@ -1925,7 +1925,7 @@ function startChaoxBossFight(canvas) {
         const cx = bouncer.x + bouncer.size / 2;
         const cy = bouncer.y + bouncer.size / 2;
         if (!isSafe() && Math.hypot(cx - p.x, cy - p.y) < 82) {
-          hurtPlayer("Chaox ti ha travolto mentre rimbalzava!");
+          hurtPlayer("Bouffon ti ha travolto mentre rimbalzava!");
         }
       }, 24);
 
@@ -1975,7 +1975,7 @@ function startChaoxBossFight(canvas) {
           pr.el.style.top = pr.y + "px";
 
           if (!isSafe() && Math.hypot((pr.x + 19) - p.x, (pr.y + 19) - p.y) < 30) {
-            hurtPlayer("Colpito da un seme delle carte di Chaox!");
+            hurtPlayer("Colpito da un seme delle carte di Bouffon!");
             return;
           }
 
@@ -2017,7 +2017,7 @@ function startChaoxBossFight(canvas) {
 
           const p = player.getPos();
           if (!isSafe() && Math.hypot(bombObj.x - p.x, bombObj.y - p.y) < 46) {
-            hurtPlayer("Una bomba casuale di Chaox è esplosa sulla tua sfera!");
+            hurtPlayer("Una bomba di Bouffon è esplosa sulla tua sfera!");
             return;
           }
 
@@ -2041,7 +2041,7 @@ function startChaoxBossFight(canvas) {
 
     } else {
       // FASE 4: Chaox va a lato del riquadro e tira "HA HA" orizzontalmente
-      document.getElementById("stageDesc").textContent = "Fase 4 · Chaox sul lato spara 'HA HA'! Schiva le risate orizzontali!";
+      document.getElementById("stageDesc").textContent = "Fase 4 · Bouffon sul lato spara 'HA HA'! Schiva le risate orizzontali!";
       const cw = field.clientWidth || 560;
       const ch = field.clientHeight || 320;
       const fromLeft = Math.random() > 0.5;
@@ -2103,7 +2103,7 @@ function startChaoxBossFight(canvas) {
             const hitX = Math.abs((lh.x + 32) - p.x) < 36;
             const hitY = Math.abs((lh.y + 12) - p.y) < 22;
             if (hitX && hitY) {
-              hurtPlayer("Le risate 'HA HA' di Chaox ti hanno colpito!");
+              hurtPlayer("Le risate 'HA HA' di Bouffon ti hanno colpito!");
               return;
             }
           }
@@ -2128,7 +2128,7 @@ function startChaoxBossFight(canvas) {
     if (finished || stageBusy) return;
     host.innerHTML = "";
     phaseLabel.textContent = "Contrattacco";
-    document.getElementById("stageDesc").textContent = "Fase superata! Scegli uno dei 4 attacchi entro 7 secondi per colpire Chaox!";
+    document.getElementById("stageDesc").textContent = "Fase superata! Scegli uno dei 4 attacchi entro 7 secondi per colpire Bouffon!";
 
     const attacks = [
       { name: "⚔ Colpo di Scettro", dmg: 90, note: "Fendente rapido · 90 HP" },
@@ -2141,7 +2141,7 @@ function startChaoxBossFight(canvas) {
     menu.className = "attack-menu";
     menu.innerHTML = `
       <div style="font-family:'Cinzel',serif;font-size:18px;font-weight:900;color:var(--gold-light)">
-        Scegli il tuo Attacco contro Chaox
+        Scegli il tuo Attacco contro Bouffon
       </div>
       <div class="attack-grid" id="bossAttackGrid"></div>
     `;
@@ -2160,7 +2160,7 @@ function startChaoxBossFight(canvas) {
         bossHp = Math.max(0, bossHp - atk.dmg);
         hpFill.style.width = ((bossHp / maxHp) * 100) + "%";
         hpText.textContent = `${bossHp} / ${maxHp} HP`;
-        document.getElementById("stageCounter").textContent = `HP Chaox: ${bossHp} / ${maxHp}`;
+        document.getElementById("stageCounter").textContent = `HP Bouffon: ${bossHp} / ${maxHp}`;
         // playTone(520 + idx * 70, 0.16, "triangle", 0.12);
 
         if (bossHp <= 0) {
@@ -2173,7 +2173,7 @@ function startChaoxBossFight(canvas) {
           <div style="font-family:'Cinzel',serif;font-size:20px;color:var(--gold-light)">
             ${atk.name} infligge ${atk.dmg} danni!
           </div>
-          <div style="color:var(--muted);font-size:14px">Preparati alla prossima fase di Chaox...</div>
+          <div style="color:var(--muted);font-size:14px">Preparati alla prossima fase di Bouffon...</div>
         `;
         scheduleBossTimeout(() => runBossPhase(), 900);
       };
@@ -2181,7 +2181,7 @@ function startChaoxBossFight(canvas) {
     });
 
     startBossBar(7, () => {
-      if (!finished) hurtPlayer("Hai esitato troppo prima di attaccare Chaox!");
+      if (!finished) hurtPlayer("Hai esitato troppo prima di attaccare Bouffon!");
     });
   }
 
@@ -2190,7 +2190,7 @@ function startChaoxBossFight(canvas) {
 updateHUD();
 </script>
 <div style="position:fixed;right:14px;bottom:10px;font-size:12px;color:var(--muted);opacity:0.7;pointer-events:none;z-index:999">
-  Build v1.17 · 17/12 18:42
+  Build v1.18 · 18/12 19:27
 </div>
   
 </body>

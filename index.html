@@ -746,7 +746,21 @@ body.boss-mode .arena-box{
   user-select:none;
   filter:drop-shadow(0 0 8px rgba(255, 215, 90, 0.55));
 }
-  
+
+.playfield img.dodge-player,
+.playfield img.king-orb{
+  display:block !important;
+  width:54px !important;
+  height:54px !important;
+  background:none !important;
+  border:none !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  object-fit:contain;
+  transform:translate(-50%, -50%);
+  pointer-events:none;
+}
+
 @media(max-width:640px){
   .ladder{grid-template-columns:repeat(2, 1fr)}
   .mem-grid{grid-template-columns:repeat(4, 66px)}
@@ -1461,8 +1475,15 @@ function startLevel6SealHunt(canvas) {
 
   let px = w * 0.5;
   let py = h * 0.65;
-  const orb = document.createElement("div");
-  orb.className = "boss-player";
+    const orb = document.createElement("img");
+  orb.src = "King.png";
+  orb.alt = "Re";
+  orb.className = "boss-player king-orb";
+  orb.draggable = false;
+  orb.onerror = () => {
+    orb.onerror = null;
+    if (typeof CHAOX_SVG !== "undefined") orb.src = CHAOX_SVG;
+  };
   orb.style.left = px + "px";
   orb.style.top = py + "px";
   field.appendChild(orb);
@@ -2160,7 +2181,7 @@ function startChaoxBossFight(canvas) {
 updateHUD();
 </script>
 <div style="position:fixed;right:14px;bottom:10px;font-size:12px;color:var(--muted);opacity:0.7;pointer-events:none;z-index:999">
-  Build v1.15 · 17/12 18:08
+  Build v1.16 · 17/12 18:17
 </div>
   
 </body>

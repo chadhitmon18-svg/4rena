@@ -735,6 +735,17 @@ body.boss-mode .arena-box{
   height:16px;
   object-fit:contain;
 }
+
+.player-orb.king-orb{
+  position:absolute;
+  width:54px;
+  height:54px;
+  object-fit:contain;
+  transform:translate(-50%, -50%);
+  pointer-events:none;
+  user-select:none;
+  filter:drop-shadow(0 0 8px rgba(255, 215, 90, 0.55));
+}
   
 @media(max-width:640px){
   .ladder{grid-template-columns:repeat(2, 1fr)}
@@ -1795,24 +1806,23 @@ function startChaoxBossFight(canvas) {
   }
 
   function attachYellowOrb(field) {
-    const w = field.clientWidth || 560;
-    const h = field.clientHeight || 320;
-    let px = w / 2;
-    let py = h * 0.72;
+    const orb = document.createElement("img");
+    orb.src = "King.png";
+    orb.alt = "Giocatore";
+    orb.className = "player-orb king-orb";
+    orb.draggable = false;
+    orb.onerror = () => {
+    orb.style.display = "none";
+  };
+  field.appendChild(orb);
 
-    const orb = document.createElement("div");
-    orb.className = "boss-player";
+  function moveOrb(clientX, clientY) {
+    const rect = field.getBoundingClientRect();
+    px = Math.max(16, Math.min(rect.width - 16, clientX - rect.left));
+    py = Math.max(16, Math.min(rect.height - 16, clientY - rect.top));
     orb.style.left = px + "px";
     orb.style.top = py + "px";
-    field.appendChild(orb);
-
-    function moveOrb(clientX, clientY) {
-      const rect = field.getBoundingClientRect();
-      px = Math.max(16, Math.min(rect.width - 16, clientX - rect.left));
-      py = Math.max(16, Math.min(rect.height - 16, clientY - rect.top));
-      orb.style.left = px + "px";
-      orb.style.top = py + "px";
-    }
+  }
 
     field.onmousemove = (e) => moveOrb(e.clientX, e.clientY);
     field.ontouchmove = (e) => {
@@ -2147,7 +2157,7 @@ function startChaoxBossFight(canvas) {
 updateHUD();
 </script>
 <div style="position:fixed;right:14px;bottom:10px;font-size:12px;color:var(--muted);opacity:0.7;pointer-events:none;z-index:999">
-  Build v1.14 · 17/12 17:51
+  Build v1.15 · 17/12 18:05
 </div>
   
 </body>

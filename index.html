@@ -717,6 +717,13 @@ body.boss-mode .arena-box{
   z-index:4;
 }
 
+.heart-icon{
+  width:16px;
+  height:16px;
+  object-fit:contain;
+  vertical-align:-2px;
+  margin:0 1px;
+}
   
 @media(max-width:640px){
   .ladder{grid-template-columns:repeat(2, 1fr)}
@@ -942,7 +949,12 @@ function clearReturnTimeout() {
 }
 
 function updateHUD() {
-  document.getElementById("livesDisplay").textContent = "Vite: " + ("❤️".repeat(Math.max(0, lives)) || "💀");
+  const heartImg = '<img src="Heart.png" alt="Vita" class="heart-icon" onerror="this.replaceWith(\'♥\')">';
+  const heartsHtml = lives > 0
+  ? '<img src="heart.png" alt="Vita" class="heart-icon">'.repeat(lives)
+  : "💀";
+  document.getElementById("livesDisplay").innerHTML = `Vite: ${heartsHtml}`;
+
   document.getElementById("levelDisplay").textContent = `Livello: ${level} / 10`;
 
   const bar = document.getElementById("progressBar");

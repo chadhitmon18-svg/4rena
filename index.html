@@ -293,6 +293,11 @@ body.boss-mode .arena-box{
   touch-action:none;
 }
 
+.playfield.king-control,
+.playfield.king-control *{
+  cursor:none !important;
+}
+  
 .target-orb{
   position:absolute;
   width:52px;
@@ -1357,7 +1362,7 @@ function level5Dodge(canvas) {
   document.getElementById("stageCounter").textContent = "Tempesta attiva!";
 
   const field = document.createElement("div");
-  field.className = "playfield";
+  field.className = "playfield king-control";
   canvas.appendChild(field);
 
   const w = field.clientWidth || 560;
@@ -1479,6 +1484,7 @@ function startLevel6SealHunt(canvas) {
   `;
 
   const field = document.getElementById("lvl6Field");
+  field.classList.add("king-control");
   const w = field.clientWidth || 560;
   const h = field.clientHeight || 320;
 
@@ -1839,6 +1845,7 @@ function startChaoxBossFight(canvas) {
   }
 
   function attachYellowOrb(field) {
+    field.classList.add("king-control");
     const orb = document.createElement("img");
     orb.src = "King.png";
     orb.alt = "Giocatore";
@@ -2190,7 +2197,7 @@ function startChaoxBossFight(canvas) {
 updateHUD();
 </script>
 <div style="position:fixed;right:14px;bottom:10px;font-size:12px;color:var(--muted);opacity:0.7;pointer-events:none;z-index:999">
-  Build v1.18 · 18/12 19:27
+  Build v1.19 · 18/12 20:03
 </div>
   
 </body>

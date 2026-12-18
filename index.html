@@ -560,8 +560,8 @@ body.boss-mode .arena-box{
 
 .chaox-bouncer{
   position:absolute;
-  width:118px;
-  height:118px;
+  width:158px;
+  height:158px;
   object-fit:contain;
   pointer-events:none;
   filter:drop-shadow(0 0 22px rgba(255,51,85,0.95));
@@ -988,7 +988,7 @@ function playButtonSound() {
 }
 
 document.addEventListener("pointerdown", (e) => {
-  const btn = e.target.closest("button, .btn, .attack-btn, .clone-btn, .l6-token, .mem-card, .simon-pad, .tris-cell, .odd-btn, .maze-cell, .target-orb");
+  const btn = e.target.closest("button, .btn, .attack-btn, .clone-btn, .l6-token, .mem-card, .tris-cell, .odd-btn, .maze-cell, .target-orb");
   if (!btn || btn.disabled) return;
   playButtonSound();
 }, { passive: true });
@@ -1850,7 +1850,7 @@ function startChaoxBossFight(canvas) {
         y: h * 0.14,
         vx: 5.0,
         vy: 4.3,
-        size: 118
+        size: 158
       };
 
       const img = document.createElement("img");
@@ -1880,7 +1880,7 @@ function startChaoxBossFight(canvas) {
         const p = player.getPos();
         const cx = bouncer.x + bouncer.size / 2;
         const cy = bouncer.y + bouncer.size / 2;
-        if (!isSafe() && Math.hypot(cx - p.x, cy - p.y) < 62) {
+        if (!isSafe() && Math.hypot(cx - p.x, cy - p.y) < 82) {
           hurtPlayer("Chaox ti ha travolto mentre rimbalzava!");
         }
       }, 24);
@@ -2117,7 +2117,7 @@ function startChaoxBossFight(canvas) {
         hpFill.style.width = ((bossHp / maxHp) * 100) + "%";
         hpText.textContent = `${bossHp} / ${maxHp} HP`;
         document.getElementById("stageCounter").textContent = `HP Chaox: ${bossHp} / ${maxHp}`;
-        playTone(520 + idx * 70, 0.16, "triangle", 0.12);
+        // playTone(520 + idx * 70, 0.16, "triangle", 0.12);
 
         if (bossHp <= 0) {
           winBoss();
@@ -2146,7 +2146,7 @@ function startChaoxBossFight(canvas) {
 updateHUD();
 </script>
 <div style="position:fixed;right:14px;bottom:10px;font-size:12px;color:var(--muted);opacity:0.7;pointer-events:none;z-index:999">
-  Build v1.11 · 17/12 17:36
+  Build v1.13 · 17/12 17:44
 </div>
   
 </body>

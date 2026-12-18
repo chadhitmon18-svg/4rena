@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>4rena - Il Gauntlet</title>
 <meta name="description" content="4rena ti pone davanti ad una prova d'onore in cui devi sconfiggere il giullare Chaox.">
-<link rel="canonical" href="https://https://chadhitmon18-svg.github.io/4rena/">
+<link rel="canonical" href="https://chadhitmon18-svg.github.io/4rena/">
 <link rel="icon" type="image/png" sizes="32x32" href="Favicon2.png">
 <link rel="icon" type="image/png" sizes="192x192" href="Favicon2.png">
 <link rel="apple-touch-icon" sizes="180x180" href="Favicon2.png">
@@ -959,6 +959,28 @@ function clearReturnTimeout() {
   if (returnToIntroTimeout) { clearTimeout(returnToIntroTimeout); returnToIntroTimeout = null; }
 }
 
+const buttonSfx = new Audio("Button.mp3");
+buttonSfx.preload = "auto";
+buttonSfx.volume = 0.5;
+
+function playButtonSound() {
+  if (typeof audioMuted !== "undefined" && audioMuted) return;
+  try {
+    buttonSfx.currentTime = 0;
+    buttonSfx.play().catch(() => {
+      playTone(640, 0.055, "triangle", 0.06);
+    });
+  } catch {
+    playTone(640, 0.055, "triangle", 0.06);
+  }
+}
+
+document.addEventListener("pointerdown", (e) => {
+  const btn = e.target.closest("button, .btn, .attack-btn, .clone-btn, .l6-token, .mem-card, .simon-pad, .tris-cell, .odd-btn, .maze-cell, .target-orb");
+  if (!btn || btn.disabled) return;
+  playButtonSound();
+}, { passive: true });
+ 
 function updateHUD() {
   const heartImg = '<img src="Heart.png" alt="Vita" class="heart-icon" onerror="this.replaceWith(\'♥\')">';
   const heartsHtml = lives > 0
@@ -2113,7 +2135,7 @@ function startChaoxBossFight(canvas) {
 updateHUD();
 </script>
 <div style="position:fixed;right:14px;bottom:10px;font-size:12px;color:var(--muted);opacity:0.7;pointer-events:none;z-index:999">
-  Build v1.7 · 17/12 17:03
+  Build v1.10 · 17/12 17:12
 </div>
   
 </body>
